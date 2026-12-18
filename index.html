@@ -1,0 +1,3206 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>FC 27</title>
+<meta name="viewport"
+  content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#f5f4f0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="FC 27">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<!-- Google Fonts: Newsreader (Serif hỗ trợ đầy đủ tiếng Việt) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+  href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..800&display=swap"
+  rel="stylesheet">
+<style>
+  :root {
+    --bg-base: #f5f4f0;
+    --bg-end: #ebeef3;
+    --surface: #ffffff;
+    --surface-soft: #f8f7f4;
+    --surface-muted: rgba(15, 20, 25, 0.055);
+    --ink: #0f1419;
+    --ink-secondary: #5c6573;
+    --ink-tertiary: #8892a0;
+    --border-hair: rgba(15, 20, 25, 0.08);
+    --border-strong: rgba(15, 20, 25, 0.14);
+    --emerald: #10b981;
+    --emerald-soft: rgba(16, 185, 129, 0.12);
+    --champagne: #c89b3c;
+    --champagne-soft: rgba(200, 155, 60, 0.16);
+    --danger: #b4233b;
+    --danger-bg: #fff1f3;
+    --danger-border: rgba(180, 35, 59, 0.22);
+    --shadow-card: 0 1px 2px rgba(15, 20, 25, 0.04), 0 12px 32px rgba(15, 20, 25, 0.06);
+    --shadow-float: 0 2px 6px rgba(15, 20, 25, 0.05), 0 16px 40px rgba(15, 20, 25, 0.12);
+    --radius-xl: 24px;
+    --radius-lg: 18px;
+    --radius-md: 14px;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+    --header-clearance: 64px;
+    --wheel-size: min(calc(100vw - 16px - var(--safe-left) - var(--safe-right)), 92svh);
+    --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    background-color: var(--bg-base);
+    background-image:
+      radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 48%),
+      radial-gradient(circle at 82% 85%, rgba(200, 155, 60, 0.07) 0%, rgba(200, 155, 60, 0) 42%),
+      radial-gradient(rgba(15, 20, 25, 0.045) 1px, transparent 1px),
+      linear-gradient(160deg, var(--bg-base) 0%, #f1f2f5 52%, var(--bg-end) 100%);
+    background-size: auto, auto, 24px 24px, auto;
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ============================================================
+       APP SHELL (1 cột Mobile-First / 2 cột Desktop Editorial)
+       ============================================================ */
+  .app-shell {
+    width: 100%;
+    max-width: 1120px;
+    min-height: 100dvh;
+    margin: 0 auto;
+    padding:
+      calc(10px + var(--safe-top)) calc(14px + var(--safe-right)) calc(22px + var(--safe-bottom)) calc(14px + var(--safe-left));
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .main-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+
+  .hero-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .side-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+  }
+
+  /* ============================================================
+       1. HEADER (MASTHEAD TỐI GIẢN SANG TRỌNG)
+       ============================================================ */
+  .masthead {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 2px 2px 6px;
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+    line-height: 1.2;
+  }
+
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--emerald);
+    box-shadow: 0 0 0 3px var(--emerald-soft);
+    animation: livePulse 2.4s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes livePulse {
+
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    50% {
+      transform: scale(0.86);
+      opacity: 0.65;
+    }
+  }
+
+  .brand-title {
+    margin: 0;
+    font-size: clamp(1.42rem, 5.4vw, 1.95rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.16;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .gold-badge {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 999px;
+    color: #6b4e10;
+    background: linear-gradient(135deg, #f9e8b8 0%, #e7c873 100%);
+    border: 1px solid rgba(200, 155, 60, 0.55);
+    vertical-align: middle;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .icon-btn {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    border: 1px solid var(--border-hair);
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(15, 20, 25, 0.04), 0 6px 16px rgba(15, 20, 25, 0.05);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.14s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+  }
+
+  .icon-btn:active {
+    transform: scale(0.92);
+  }
+
+  .icon-btn.muted {
+    color: var(--ink-tertiary);
+    background: #eceef1;
+    box-shadow: none;
+  }
+
+  .nav-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #ffffff;
+    font-size: 0.66rem;
+    font-weight: 700;
+    line-height: 19px;
+    text-align: center;
+    border: 2px solid var(--bg-base);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ============================================================
+       2. SEGMENTED CONTROL CÓ NỀN TRƯỢT MƯỢT
+       ============================================================ */
+  .control-card {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border-hair);
+    border-radius: var(--radius-xl);
+    padding: 12px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .segmented {
+    position: relative;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 4px;
+    border-radius: 16px;
+    background: var(--surface-muted);
+    border: 1px solid rgba(15, 20, 25, 0.04);
+  }
+
+  .seg-indicator {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: calc((100% - 8px) / 3);
+    height: calc(100% - 8px);
+    border-radius: 12px;
+    background: var(--ink);
+    box-shadow: 0 6px 16px rgba(15, 20, 25, 0.22);
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .seg-btn {
+    position: relative;
+    z-index: 2;
+    min-height: 44px;
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--ink-secondary);
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 6px 6px;
+    cursor: pointer;
+    transition: color 0.22s ease;
+  }
+
+  .seg-btn.active {
+    color: #ffffff;
+  }
+
+  /* ============================================================
+       3. LIVE HUD BAR (2 CỘT TRẠNG THÁI NHỎ)
+       ============================================================ */
+  .hud-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .hud-tile {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 10px 12px;
+    border-radius: 16px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border-hair);
+    min-width: 0;
+    text-align: left;
+  }
+
+  button.hud-tile {
+    cursor: pointer;
+    transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+  }
+
+  button.hud-tile:active {
+    transform: scale(0.98);
+  }
+
+  button.hud-tile:hover:not(:disabled) {
+    background: #f2f1ec;
+    border-color: var(--border-strong);
+  }
+
+  button.hud-tile:disabled {
+    cursor: default;
+  }
+
+  .hud-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-tertiary);
+  }
+
+  .hud-value {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hud-progress {
+    width: 100%;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(15, 20, 25, 0.08);
+    overflow: hidden;
+  }
+
+  .hud-progress-fill {
+    height: 100%;
+    width: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--ink) 0%, #374151 70%, var(--champagne) 100%);
+    transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* ============================================================
+       4. SÂN KHẤU VÒNG XOAY (WHEEL STAGE)
+       ============================================================ */
+  .wheel-pedestal {
+    position: relative;
+    width: var(--wheel-size);
+    height: var(--wheel-size);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 14px 0 4px;
+    flex-shrink: 0;
+  }
+
+  .wheel-stage {
+    position: relative;
+    width: var(--wheel-size);
+    height: var(--wheel-size);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: none;
+    z-index: 5;
+  }
+
+  .wheel-bezel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, #343a44 0%, #14171d 38%, #07080a 100%);
+    box-shadow:
+      0 18px 42px rgba(15, 20, 25, 0.34),
+      0 4px 12px rgba(15, 20, 25, 0.18),
+      0 0 0 1px rgba(255, 255, 255, 0.16) inset;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  #wheelCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: 50%;
+    touch-action: none;
+    cursor: grab;
+    will-change: transform;
+  }
+
+  #wheelCanvas:active {
+    cursor: grabbing;
+  }
+
+  /* Kim chỉ 12 giờ: Obsidian viền vàng champagne–bạc */
+  .pointer-wrap {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 25;
+    pointer-events: none;
+    filter: drop-shadow(0 6px 10px rgba(15, 20, 25, 0.36));
+  }
+
+  .pointer {
+    width: 34px;
+    height: 44px;
+    transform-origin: 50% 7px;
+    transform: rotate(0deg);
+    will-change: transform;
+    pointer-events: none;
+  }
+
+  /* Nút tâm quay: Nắp tròn đen nhám có rãnh đồng tâm + pulse nhẹ */
+  .center-cap {
+    position: absolute;
+    z-index: 18;
+    width: 22.5%;
+    height: 22.5%;
+    min-width: 72px;
+    min-height: 72px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.22);
+    background:
+      repeating-radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.035) 0 1.5px, transparent 1.5px 5.5px),
+      radial-gradient(circle at 35% 28%, #2c313b 0%, #14171c 56%, #08090c 100%);
+    color: #ffffff;
+    box-shadow:
+      0 12px 28px rgba(0, 0, 0, 0.68),
+      0 0 0 4px rgba(15, 20, 25, 0.16),
+      0 1px 0 rgba(255, 255, 255, 0.25) inset;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    cursor: pointer;
+    transition: transform 0.14s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  }
+
+  .center-cap::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(200, 155, 60, 0.45);
+    opacity: 0;
+    animation: capPulse 2.8s ease-out infinite;
+    pointer-events: none;
+  }
+
+  .center-cap.spinning::after {
+    animation: none;
+    opacity: 0;
+  }
+
+  @keyframes capPulse {
+    0% {
+      transform: scale(0.95);
+      opacity: 0.55;
+    }
+
+    75% {
+      transform: scale(1.16);
+      opacity: 0;
+    }
+
+    100% {
+      transform: scale(1.16);
+      opacity: 0;
+    }
+  }
+
+  .center-cap:active:not(:disabled) {
+    transform: scale(0.92);
+  }
+
+  .center-cap:disabled {
+    cursor: default;
+    opacity: 0.94;
+  }
+
+  .cap-play {
+    width: 30%;
+    height: 30%;
+    margin-left: 3px;
+    fill: #ffffff;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+  }
+
+  .cap-spinner {
+    display: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2.5px solid rgba(255, 255, 255, 0.22);
+    border-top-color: var(--champagne);
+    animation: spinRot 0.75s linear infinite;
+  }
+
+  .center-cap.spinning .cap-play {
+    display: none;
+  }
+
+  .center-cap.spinning .cap-spinner {
+    display: block;
+  }
+
+  @keyframes spinRot {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .center-cap-label {
+    font-size: clamp(0.62rem, 2.2vw, 0.78rem);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    line-height: 1;
+    color: #f8fafc;
+  }
+
+  /* Hint pill & Quick restore */
+  .stage-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .hint-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid var(--border-hair);
+    color: var(--ink-secondary);
+    font-size: 0.82rem;
+    line-height: 1.3;
+    text-align: center;
+  }
+
+  .btn-quick-restore {
+    min-height: 44px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(200, 155, 60, 0.45);
+    background: linear-gradient(135deg, #fffdf6 0%, #f9f0d6 100%);
+    color: #6b4e10;
+    font-size: 0.84rem;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(200, 155, 60, 0.14);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: transform 0.12s ease, box-shadow 0.2s ease;
+  }
+
+  .btn-quick-restore:active {
+    transform: scale(0.96);
+  }
+
+  /* ============================================================
+       5. QUẢN LÝ Ô & LỊCH SỬ (DRAWER MOBILE / PANEL DESKTOP)
+       ============================================================ */
+  .drawer {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border-hair);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+  }
+
+  .drawer-header {
+    width: 100%;
+    min-height: 56px;
+    padding: 12px 18px;
+    background: transparent;
+    border: none;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    font-size: 0.96rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .drawer-chevron {
+    transition: transform 0.22s ease;
+    color: var(--ink-secondary);
+    flex-shrink: 0;
+  }
+
+  .drawer.open .drawer-chevron {
+    transform: rotate(180deg);
+  }
+
+  .drawer-body {
+    display: none;
+    padding: 0 14px 16px;
+    border-top: 1px solid var(--border-hair);
+  }
+
+  .drawer.open .drawer-body {
+    display: block;
+  }
+
+  .panel-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 12px 0 10px;
+    border-bottom: 1px solid var(--border-hair);
+    margin-bottom: 12px;
+  }
+
+  .tab-btn {
+    position: relative;
+    min-height: 44px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-secondary);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .tab-btn.active {
+    background: var(--surface-soft);
+    border-color: var(--border-strong);
+    color: var(--ink);
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(15, 20, 25, 0.04);
+  }
+
+  /* Search & Filter Chips */
+  .search-box {
+    position: relative;
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ink-tertiary);
+    pointer-events: none;
+  }
+
+  .search-input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 36px 10px 38px;
+    border-radius: 12px;
+    border: 1px solid var(--border-hair);
+    background: var(--surface-soft);
+    color: var(--ink);
+    font-size: 0.9rem;
+    outline: none;
+    user-select: text;
+    transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .search-input:focus {
+    background: #ffffff;
+    border-color: rgba(15, 20, 25, 0.28);
+    box-shadow: 0 0 0 3px rgba(15, 20, 25, 0.06);
+  }
+
+  .search-clear {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink-tertiary);
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .search-clear.visible {
+    display: inline-flex;
+  }
+
+  .filter-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .chip-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .filter-chip {
+    min-height: 36px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border-hair);
+    background: var(--surface-soft);
+    color: var(--ink-secondary);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+
+  .filter-chip.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #ffffff;
+  }
+
+  .btn-text-action {
+    min-height: 36px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(16, 185, 129, 0.28);
+    background: rgba(16, 185, 129, 0.08);
+    color: #047857;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s ease, background 0.16s ease;
+  }
+
+  .btn-text-action:active {
+    transform: scale(0.96);
+  }
+
+  .btn-text-action.danger {
+    border-color: var(--danger-border);
+    background: var(--danger-bg);
+    color: var(--danger);
+  }
+
+  .item-list,
+  .history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    max-height: 380px;
+    overflow-y: auto;
+    padding-right: 3px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .list-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 14px;
+    background: var(--surface-soft);
+    border: 1px solid rgba(15, 20, 25, 0.055);
+    transition: opacity 0.18s ease, background 0.18s ease;
+  }
+
+  .list-row.hidden-item {
+    opacity: 0.5;
+  }
+
+  .row-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .row-num {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--ink-tertiary);
+    width: 22px;
+    text-align: right;
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mini-swatch {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: #fff;
+    flex-shrink: 0;
+    border: 1px solid rgba(15, 20, 25, 0.1);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+    background-color: #ffffff;
+  }
+
+  .mini-logo-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 4px;
+    background: #ffffff;
+    opacity: 0;
+    transition: opacity 0.18s ease;
+  }
+
+  .mini-logo-img.loaded {
+    opacity: 1;
+  }
+
+  .row-text {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .row-club {
+    font-size: 0.96rem;
+    font-weight: 700;
+    line-height: 1.28;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .row-country {
+    font-size: 0.8rem;
+    line-height: 1.25;
+    color: var(--ink-secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+    min-width: 0;
+  }
+
+  .mini-flag-img {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid rgba(15, 20, 25, 0.16);
+    flex-shrink: 0;
+    display: none;
+  }
+
+  .mini-flag-img.loaded {
+    display: inline-block;
+  }
+
+  .mode-tag {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(15, 20, 25, 0.065);
+    color: var(--ink-secondary);
+    flex-shrink: 0;
+  }
+
+  .history-time {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--ink-tertiary);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Công tắc gạt kiểu iOS (Toggle Switch) */
+  .switch-btn {
+    position: relative;
+    width: 48px;
+    height: 30px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: #d5d9df;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.22s ease;
+  }
+
+  .switch-btn::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 2px 5px rgba(15, 20, 25, 0.2);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .switch-btn.on {
+    background: var(--emerald);
+  }
+
+  .switch-btn.on::after {
+    transform: translateX(18px);
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 26px 12px;
+    color: var(--ink-tertiary);
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+
+  /* ============================================================
+       6. BẢNG KẾT QUẢ (BOTTOM SHEET / MODAL) + CONFETTI OVERLAY
+       ============================================================ */
+  #confettiCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 140;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: rgba(15, 20, 25, 0.44);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease;
+  }
+
+  .modal-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .bottom-sheet {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    background: #ffffff;
+    border-radius: 28px 28px 0 0;
+    border: 1px solid rgba(15, 20, 25, 0.08);
+    border-bottom: none;
+    overflow: hidden;
+    transform: translateY(100%);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 -20px 50px rgba(15, 20, 25, 0.22);
+  }
+
+  .modal-backdrop.open .bottom-sheet {
+    transform: translateY(0);
+  }
+
+  .sheet-accent-bar {
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, var(--ink) 0%, var(--champagne) 100%);
+  }
+
+  .sheet-inner {
+    padding: 14px 20px calc(30px + max(env(safe-area-inset-bottom, 0px), 18px));
+  }
+
+  .sheet-handle {
+    width: 44px;
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(15, 20, 25, 0.16);
+    margin: 0 auto 14px;
+  }
+
+  .sheet-kicker {
+    text-align: center;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--ink-secondary);
+    margin-bottom: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .result-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 14px 0 20px;
+  }
+
+  .result-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: #f5f4f0;
+    border: 1px solid rgba(15, 23, 42, 0.1);
+  }
+
+  .result-icon-frame {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1px solid rgba(15, 20, 25, 0.08);
+    box-shadow: 0 4px 14px rgba(15, 20, 25, 0.07);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .result-icon-canvas {
+    width: 66px;
+    height: 66px;
+    flex-shrink: 0;
+    display: block;
+  }
+
+  .result-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .result-label {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: #64748b;
+    line-height: 1.2;
+  }
+
+  .result-value {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    word-break: break-word;
+  }
+
+  .sheet-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+    margin-top: 6px;
+  }
+
+  .btn-primary,
+  .btn-danger,
+  .btn-secondary {
+    -webkit-appearance: none;
+    appearance: none;
+    font-family: inherit;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.15s ease;
+  }
+
+  .btn-primary {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 56px;
+    padding: 14px 20px;
+    gap: 10px;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #ffffff;
+    border: 1px solid rgba(201, 162, 75, 0.35);
+    border-radius: 16px;
+    font-size: 1.08rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.28);
+  }
+
+  .btn-primary svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    stroke: currentColor;
+  }
+
+  .btn-danger {
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 14px;
+    gap: 8px;
+    background: #fff1f2;
+    border: 1.5px solid #fda4af;
+    color: #be123c;
+    border-radius: 14px;
+    font-size: 0.98rem;
+    font-weight: 700;
+  }
+
+  .btn-danger svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    stroke: currentColor;
+  }
+
+  .btn-secondary {
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 14px;
+    gap: 8px;
+    background: #eef2f6;
+    border: 1.5px solid #cbd5e1;
+    color: #0f172a;
+    border-radius: 14px;
+    font-size: 0.98rem;
+    font-weight: 700;
+  }
+
+  .btn-primary:active,
+  .btn-danger:active,
+  .btn-secondary:active {
+    transform: scale(0.97);
+  }
+
+  @media (min-width: 640px) {
+    .modal-backdrop {
+      align-items: center;
+      padding: 20px;
+    }
+
+    .bottom-sheet {
+      border-radius: 28px;
+      border-bottom: 1px solid rgba(15, 20, 25, 0.08);
+      transform: scale(0.94);
+    }
+
+    .modal-backdrop.open .bottom-sheet {
+      transform: scale(1);
+    }
+
+    .sheet-inner {
+      padding: 24px 24px 26px;
+    }
+  }
+
+  /* Tinh gọn thêm cho màn hình thấp (<= 760px) */
+  @media (max-width: 640px) {
+    .app-shell {
+      padding-top: calc(var(--safe-top) + var(--header-clearance));
+      padding-left: calc(14px + var(--safe-left));
+      padding-right: calc(14px + var(--safe-right));
+      padding-bottom: calc(20px + max(var(--safe-bottom), 14px));
+    }
+  }
+
+  @media (max-width: 640px) and (max-height: 760px) {
+    :root {
+      --header-clearance: 60px;
+    }
+
+    .app-shell {
+      gap: 8px;
+    }
+  }
+
+  /* desktop layout (>= 900px): 2 cột sang trọng, không thừa khoảng trống trên */
+  @media (min-width: 900px) {
+    :root {
+      --wheel-size: min(46vw, 66svh, 520px);
+    }
+
+    .app-shell {
+      padding-top: 24px;
+      padding-right: 28px;
+      padding-bottom: 36px;
+      padding-left: 28px;
+      gap: 18px;
+    }
+
+    .main-grid {
+      grid-template-columns: minmax(0, 1.15fr) minmax(350px, 0.85fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .hero-col {
+      position: sticky;
+      top: 20px;
+      padding-top: 6px;
+    }
+
+    .drawer-header {
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .drawer-chevron {
+      display: none;
+    }
+
+    .drawer-body {
+      display: block !important;
+    }
+
+    .item-list,
+    .history-list {
+      max-height: calc(100svh - 420px);
+      min-height: 260px;
+    }
+
+    .modal-backdrop {
+      align-items: center;
+      padding: 20px;
+    }
+
+    .bottom-sheet {
+      border-radius: 28px;
+      border-bottom: 1px solid rgba(15, 20, 25, 0.08);
+      transform: scale(0.94);
+    }
+
+    .modal-backdrop.open .bottom-sheet {
+      transform: scale(1);
+    }
+
+    .sheet-handle {
+      display: none;
+    }
+  }
+</style>
+</head>
+
+<body>
+  <div class="app-shell">
+    <!-- 1. Masthead Header -->
+    <header class="masthead">
+      <div class="brand">
+        <h1 class="brand-title">
+          Vòng Xoay Bóng Đá
+        </h1>
+      </div>
+
+      <div class="header-actions">
+        <button id="soundToggle" class="icon-btn" type="button" aria-label="Bật hoặc tắt âm thanh">
+          <svg id="soundIconOn" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="soundIconOff" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+
+        <button id="historyJumpBtn" class="icon-btn" type="button" aria-label="Mở lịch sử quay">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+            <path d="M3 3v5h5"></path>
+            <path d="M12 7v5l3 2"></path>
+          </svg>
+          <span class="nav-badge" id="navHistoryBadge">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Responsive Grid -->
+    <main class="main-grid">
+      <!-- Left Column: Hero Wheel -->
+      <section class="hero-col" aria-label="Khu vực vòng xoay">
+        <div class="wheel-pedestal">
+          <div class="wheel-stage" id="wheelStage">
+            <!-- Kim chỉ 12 giờ mới -->
+            <div class="pointer-wrap" aria-hidden="true">
+              <svg class="pointer" id="pointerEl" viewBox="0 0 36 46">
+                <defs>
+                  <linearGradient id="ptrObsidian" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#2c333e" />
+                    <stop offset="52%" stop-color="#0f1419" />
+                    <stop offset="100%" stop-color="#050709" />
+                  </linearGradient>
+                  <linearGradient id="ptrGold" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f2d68a" />
+                    <stop offset="50%" stop-color="#c89b3c" />
+                    <stop offset="100%" stop-color="#ffffff" />
+                  </linearGradient>
+                </defs>
+                <path d="M18 44 L5 14 C3.5 9.5 6.5 4 11.5 4 L24.5 4 C29.5 4 32.5 9.5 31 14 Z" fill="url(#ptrObsidian)"
+                  stroke="url(#ptrGold)" stroke-width="2.2" stroke-linejoin="round" />
+                <circle cx="18" cy="13" r="4.5" fill="#c89b3c" />
+                <circle cx="18" cy="13" r="2.2" fill="#0f1419" />
+              </svg>
+            </div>
+
+            <div class="wheel-bezel">
+              <canvas id="wheelCanvas"></canvas>
+            </div>
+
+            <!-- Nút tâm quay: nắp tròn đen nhám có rãnh đồng tâm -->
+            <button class="center-cap" id="spinBtn" type="button" aria-label="Quay vòng xoay">
+              <svg class="cap-play" viewBox="0 0 24 24" aria-hidden="true">
+                <polygon points="6,3 21,12 6,21"></polygon>
+              </svg>
+              <span class="cap-spinner" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="stage-footer">
+          <button class="btn-quick-restore" type="button" id="quickRestoreBtn" style="display:none">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+            <span id="quickRestoreText">Khôi phục 0 ô đã ẩn</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right Column: Controls, HUD, 36 Items & History -->
+      <aside class="side-col" aria-label="Điều khiển và quản lý danh sách">
+        <!-- Segmented Control + Live HUD Bar -->
+        <div class="control-card">
+          <div class="segmented" role="tablist" aria-label="Chế độ bốc thăm">
+            <div class="seg-indicator" id="segIndicator" aria-hidden="true"></div>
+            <button class="seg-btn active" type="button" data-mode="both" role="tab" aria-selected="true">CLB + Quốc
+              gia</button>
+            <button class="seg-btn" type="button" data-mode="club" role="tab" aria-selected="false">Chỉ CLB</button>
+            <button class="seg-btn" type="button" data-mode="country" role="tab" aria-selected="false">Chỉ Quốc
+              gia</button>
+          </div>
+
+          <div class="hud-grid">
+            <div class="hud-tile">
+              <span class="hud-label">Ô đang mở</span>
+              <span class="hud-value tabular" id="activeCountText">36 / 36</span>
+              <div class="hud-progress" aria-hidden="true">
+                <div class="hud-progress-fill" id="activeProgressFill"></div>
+              </div>
+            </div>
+
+            <button class="hud-tile" type="button" id="lastResultTile" disabled>
+              <span class="hud-label">Gần nhất</span>
+              <span class="hud-value" id="lastSpinShort">Chưa có lượt quay</span>
+              <span style="font-size:0.7rem;color:var(--ink-tertiary)" id="lastSpinSub">Sẵn sàng bốc thăm</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Drawer (Mobile) / Permanent Panel (Desktop) -->
+        <section class="drawer" id="drawer">
+          <button class="drawer-header" type="button" id="drawerToggle" aria-expanded="false">
+            <span>Quản lý ô &amp; Lịch sử quay (<span class="tabular" id="historyBadgeCount">0</span>)</span>
+            <svg class="drawer-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <div class="drawer-body">
+            <div class="panel-tabs">
+              <button class="tab-btn active" type="button" data-tab="items">Danh sách 36 ô</button>
+              <button class="tab-btn" type="button" data-tab="history">Lịch sử (<span class="tabular"
+                  id="tabHistoryCount">0</span>)</button>
+            </div>
+
+            <!-- Tab: Danh sách 36 ô -->
+            <div id="tabItems">
+              <div class="search-box">
+                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input id="searchInput" class="search-input" type="text" placeholder="Tìm CLB, quốc gia..."
+                  autocomplete="off">
+                <button id="searchClearBtn" class="search-clear" type="button" aria-label="Xóa từ khóa tìm kiếm">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="filter-row">
+                <div class="chip-group" role="group" aria-label="Lọc trạng thái ô">
+                  <button class="filter-chip active" type="button" data-filter="all">Tất cả</button>
+                  <button class="filter-chip" type="button" data-filter="on">Đang bật</button>
+                  <button class="filter-chip" type="button" data-filter="off">Đã ẩn</button>
+                </div>
+                <button class="btn-text-action" type="button" id="restoreAllBtn">Khôi phục tất cả</button>
+              </div>
+
+              <div class="item-list" id="itemList"></div>
+            </div>
+
+            <!-- Tab: Lịch sử -->
+            <div id="tabHistory" style="display:none">
+              <div class="filter-row">
+                <span style="font-size:0.78rem;color:var(--ink-secondary)">Lưu tối đa 30 lượt gần nhất</span>
+                <button class="btn-text-action danger" type="button" id="clearHistoryBtn">Xóa lịch sử</button>
+              </div>
+              <div class="history-list" id="historyList"></div>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Confetti Canvas Overlay -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Result Bottom Sheet / Modal -->
+  <div class="modal-backdrop" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+    <div class="bottom-sheet">
+      <div class="sheet-accent-bar" id="sheetAccentBar"></div>
+      <div class="sheet-inner">
+        <div class="sheet-handle"></div>
+        <div class="sheet-kicker" id="resultTitle">KẾT QUẢ BỐC THĂM</div>
+        <div class="result-cards" id="resultCards">
+          <div class="result-card" id="clubResultCard">
+            <div class="result-icon-frame">
+              <canvas class="result-icon-canvas" id="resultClubCanvas"></canvas>
+            </div>
+            <div class="result-meta">
+              <span class="result-label">Câu lạc bộ</span>
+              <span class="result-value" id="resultClubName">—</span>
+            </div>
+          </div>
+          <div class="result-card" id="countryResultCard">
+            <div class="result-icon-frame">
+              <canvas class="result-icon-canvas" id="resultFlagCanvas"></canvas>
+            </div>
+            <div class="result-meta">
+              <span class="result-label">Quốc gia</span>
+              <span class="result-value" id="resultCountryName">—</span>
+            </div>
+          </div>
+        </div>
+        <div class="sheet-actions">
+          <button class="btn-primary" type="button" id="spinAgainBtn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+              <polyline points="21 3 21 9 15 9"></polyline>
+            </svg>
+            Quay tiếp
+          </button>
+          <button class="btn-danger" type="button" id="hideWinnerBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+              <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+              <line x1="1" y1="1" x2="23" y2="23"></line>
+            </svg>
+            Ẩn ô này
+          </button>
+          <button class="btn-secondary" type="button" id="closeModalBtn">Đóng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // 1. DỮ LIỆU BẮT BUỘC: ĐỦ 36 CẶP ĐÚNG THỨ TỰ + LINK LOGO PNG CÔNG KHAI
+      // ============================================================
+      const ITEMS = [
+        { id: 1, club: 'Villarreal CF', abbr: 'VIL', c1: '#FBE10F', c2: '#005187', txt: '#005187', country: 'Colombia', cc: 'CO', logoUrls: ['https://media.api-sports.io/football/teams/533.png'] },
+        { id: 2, club: 'Manchester United', abbr: 'MUN', c1: '#DA291C', c2: '#FBE122', txt: '#FFFFFF', country: 'Na Uy', cc: 'NO', logoUrls: ['https://media.api-sports.io/football/teams/33.png'] },
+        { id: 3, club: 'Real Madrid', abbr: 'RMA', c1: '#FFFFFF', c2: '#FEBE10', txt: '#00529F', country: 'Nhật Bản', cc: 'JP', logoUrls: ['https://media.api-sports.io/football/teams/541.png', 'https://a.espncdn.com/i/teamlogos/soccer/500/86.png'] },
+        { id: 4, club: 'Atalanta', abbr: 'ATA', c1: '#1E71B8', c2: '#111111', txt: '#FFFFFF', country: 'Nigeria', cc: 'NG', logoUrls: ['https://media.api-sports.io/football/teams/499.png'] },
+        { id: 5, club: 'Paris Saint-Germain (PSG)', abbr: 'PSG', c1: '#004170', c2: '#DA291C', txt: '#FFFFFF', country: 'Áo', cc: 'AT', logoUrls: ['https://media.api-sports.io/football/teams/85.png'] },
+        { id: 6, club: 'Real Sociedad', abbr: 'RSO', c1: '#0067B1', c2: '#FFFFFF', txt: '#FFFFFF', country: 'Đan Mạch', cc: 'DK', logoUrls: ['https://a.espncdn.com/i/teamlogos/soccer/500/89.png'] },
+        { id: 7, club: 'Liverpool', abbr: 'LIV', c1: '#C8102E', c2: '#00B2A9', txt: '#FFFFFF', country: 'Ý', cc: 'IT', logoUrls: ['https://media.api-sports.io/football/teams/40.png'] },
+        { id: 8, club: 'Newcastle United', abbr: 'NEW', c1: '#181818', c2: '#FFFFFF', txt: '#FFFFFF', country: 'Bỉ', cc: 'BE', logoUrls: ['https://media.api-sports.io/football/teams/34.png'] },
+        { id: 9, club: 'AC Milan', abbr: 'ACM', c1: '#FB090B', c2: '#111111', txt: '#FFFFFF', country: 'Hà Lan', cc: 'NL', logoUrls: ['https://media.api-sports.io/football/teams/489.png'] },
+        { id: 10, club: 'FC Barcelona', abbr: 'BAR', c1: '#004D98', c2: '#A50044', txt: '#EDBB00', country: 'Pháp', cc: 'FR', logoUrls: ['https://media.api-sports.io/football/teams/529.png', 'https://a.espncdn.com/i/teamlogos/soccer/500/83.png'] },
+        { id: 11, club: 'Borussia Dortmund', abbr: 'BVB', c1: '#FDE100', c2: '#111111', txt: '#111111', country: 'Croatia', cc: 'HR', logoUrls: ['https://media.api-sports.io/football/teams/165.png', 'https://a.espncdn.com/i/teamlogos/soccer/500/124.png'] },
+        { id: 12, club: 'Athletic Club (Bilbao)', abbr: 'ATH', c1: '#EE2523', c2: '#FFFFFF', txt: '#FFFFFF', country: 'Brazil', cc: 'BR', logoUrls: ['https://a.espncdn.com/i/teamlogos/soccer/500/93.png'] },
+        { id: 13, club: 'SSC Napoli', abbr: 'NAP', c1: '#008FD5', c2: '#003C82', txt: '#FFFFFF', country: 'Thụy Điển', cc: 'SE', logoUrls: ['https://media.api-sports.io/football/teams/492.png', 'https://a.espncdn.com/i/teamlogos/soccer/500/114.png'] },
+        { id: 14, club: 'Tottenham Hotspur', abbr: 'TOT', c1: '#FFFFFF', c2: '#132257', txt: '#132257', country: 'Senegal', cc: 'SN', logoUrls: ['https://media.api-sports.io/football/teams/47.png'] },
+        { id: 15, club: 'Juventus', abbr: 'JUV', c1: '#111111', c2: '#FFFFFF', txt: '#FFFFFF', country: 'Mexico', cc: 'MX', logoUrls: ['https://media.api-sports.io/football/teams/496.png', 'https://a.espncdn.com/i/teamlogos/soccer/500/111.png'] },
+        { id: 16, club: 'RB Leipzig', abbr: 'RBL', c1: '#FFFFFF', c2: '#DD0741', txt: '#DD0741', country: 'Uruguay', cc: 'UY', logoUrls: ['https://media.api-sports.io/football/teams/173.png'] },
+        { id: 17, club: 'Arsenal', abbr: 'ARS', c1: '#EF0107', c2: '#FFFFFF', txt: '#FFFFFF', country: 'Cộng hòa Ireland', cc: 'IE', logoUrls: ['https://media.api-sports.io/football/teams/42.png', 'https://a.espncdn.com/i/teamlogos/soccer/500/359.png'] },
+        { id: 18, club: 'AS Roma', abbr: 'ROM', c1: '#8E1F2F', c2: '#F0BC42', txt: '#F0BC42', country: 'Tây Ban Nha', cc: 'ES', logoUrls: ['https://media.api-sports.io/football/teams/497.png'] },
+        { id: 19, club: 'Aston Villa', abbr: 'AVL', c1: '#670E36', c2: '#95BFE5', txt: '#FEE505', country: 'Argentina', cc: 'AR', logoUrls: ['https://media.api-sports.io/football/teams/66.png'] },
+        { id: 20, club: 'FC Bayern München', abbr: 'FCB', c1: '#DC052D', c2: '#0066B2', txt: '#FFFFFF', country: 'Thụy Sĩ', cc: 'CH', logoUrls: ['https://media.api-sports.io/football/teams/157.png', 'https://a.espncdn.com/i/teamlogos/soccer/500/132.png'] },
+        { id: 21, club: 'SS Lazio', abbr: 'LAZ', c1: '#87D8F7', c2: '#1A3E6F', txt: '#1A3E6F', country: 'Hàn Quốc', cc: 'KR', logoUrls: ['https://media.api-sports.io/football/teams/487.png'] },
+        { id: 22, club: 'Chelsea', abbr: 'CHE', c1: '#034694', c2: '#DBA111', txt: '#FFFFFF', country: 'Anh', cc: 'GB-ENG', logoUrls: ['https://media.api-sports.io/football/teams/49.png', 'https://a.espncdn.com/i/teamlogos/soccer/500/363.png'] },
+        { id: 23, club: 'Galatasaray', abbr: 'GAL', c1: '#A90432', c2: '#FDB912', txt: '#FDB912', country: 'Bồ Đào Nha', cc: 'PT', logoUrls: ['https://media.api-sports.io/football/teams/645.png', 'https://a.espncdn.com/i/teamlogos/soccer/500/432.png'] },
+        { id: 24, club: 'Inter Milan', abbr: 'INT', c1: '#010E80', c2: '#111111', txt: '#FFFFFF', country: 'Ma-rốc', cc: 'MA', logoUrls: ['https://media.api-sports.io/football/teams/505.png'] },
+        { id: 25, club: 'Manchester City', abbr: 'MCI', c1: '#6CABDD', c2: '#1C2C5B', txt: '#1C2C5B', country: 'Ba Lan', cc: 'PL', logoUrls: ['https://media.api-sports.io/football/teams/50.png'] },
+        { id: 26, club: 'Atlético Madrid', abbr: 'ATM', c1: '#CB3524', c2: '#272E61', txt: '#FFFFFF', country: 'Mỹ (Hoa Kỳ)', cc: 'US', logoUrls: ['https://media.api-sports.io/football/teams/530.png'] },
+        { id: 27, club: 'Bayer Leverkusen', abbr: 'B04', c1: '#E32221', c2: '#111111', txt: '#FFFFFF', country: 'Đức', cc: 'DE', logoUrls: ['https://media.api-sports.io/football/teams/168.png'] },
+        { id: 28, club: 'West Ham United', abbr: 'WHU', c1: '#7A263A', c2: '#1BB1E7', txt: '#F3D459', country: 'Thổ Nhĩ Kỳ', cc: 'TR', logoUrls: ['https://media.api-sports.io/football/teams/48.png'] },
+        { id: 29, club: 'Olympique de Marseille', abbr: 'OM', c1: '#FFFFFF', c2: '#2FAEE0', txt: '#0073B1', country: 'Chile', cc: 'CL', logoUrls: ['https://media.api-sports.io/football/teams/81.png', 'https://a.espncdn.com/i/teamlogos/soccer/500/176.png'] },
+        { id: 30, club: 'Sporting CP', abbr: 'SCP', c1: '#008057', c2: '#FFFFFF', txt: '#FFFFFF', country: 'Bờ Biển Ngà', cc: 'CI', logoUrls: ['https://a.espncdn.com/i/teamlogos/soccer/500/2250.png'] },
+        { id: 31, club: 'Inter Miami', abbr: 'MIA', c1: '#F7B5CD', c2: '#231F20', txt: '#231F20', country: 'Việt Nam', cc: 'VN', logoUrls: ['https://a.espncdn.com/i/teamlogos/soccer/500/20232.png'] },
+        { id: 32, club: 'Al-Nassr', abbr: 'NSR', c1: '#FFDB00', c2: '#00428A', txt: '#00428A', country: 'Úc', cc: 'AU', logoUrls: ['https://media.api-sports.io/football/teams/2939.png', 'https://a.espncdn.com/i/teamlogos/soccer/500/817.png'] },
+        { id: 33, club: 'Ajax', abbr: 'AJA', c1: '#D2122E', c2: '#FFFFFF', txt: '#FFFFFF', country: 'Cameroon', cc: 'CM', logoUrls: ['https://a.espncdn.com/i/teamlogos/soccer/500/139.png'] },
+        { id: 34, club: 'SL Benfica', abbr: 'SLB', c1: '#E61E2A', c2: '#FFFFFF', txt: '#FFFFFF', country: 'Scotland', cc: 'GB-SCT', logoUrls: ['https://media.api-sports.io/football/teams/211.png', 'https://a.espncdn.com/i/teamlogos/soccer/500/1929.png'] },
+        { id: 35, club: 'Al-Hilal', abbr: 'HIL', c1: '#0038A8', c2: '#FFFFFF', txt: '#FFFFFF', country: 'Wales', cc: 'GB-WLS', logoUrls: ['https://media.api-sports.io/football/teams/2932.png'] },
+        { id: 36, club: 'AS Monaco', abbr: 'ASM', c1: '#E30613', c2: '#FFFFFF', txt: '#FFFFFF', country: 'Iceland', cc: 'IS', logoUrls: ['https://media.api-sports.io/football/teams/91.png', 'https://a.espncdn.com/i/teamlogos/soccer/500/174.png'] }
+      ];
+
+      // ============================================================
+      // 2. HẰNG SỐ, TRẠNG THÁI, LOCALSTORAGE & THAM CHIẾU DOM
+      // ============================================================
+      const TWO_PI = Math.PI * 2;
+      const POINTER_ANGLE = -Math.PI / 2;
+      const STORAGE_KEY = 'fc27_football_wheel_state_v1';
+
+      const wheelStage = document.getElementById('wheelStage');
+      const canvas = document.getElementById('wheelCanvas');
+      const ctx = canvas.getContext('2d');
+      const confettiCanvas = document.getElementById('confettiCanvas');
+      const confettiCtx = confettiCanvas.getContext('2d');
+
+      const spinBtn = document.getElementById('spinBtn');
+      const spinBtnLabel = document.getElementById('spinBtnLabel');
+      const pointerEl = document.getElementById('pointerEl');
+      const soundToggle = document.getElementById('soundToggle');
+      const soundIconOn = document.getElementById('soundIconOn');
+      const soundIconOff = document.getElementById('soundIconOff');
+      const historyJumpBtn = document.getElementById('historyJumpBtn');
+      const navHistoryBadge = document.getElementById('navHistoryBadge');
+
+      const segIndicator = document.getElementById('segIndicator');
+      const activeCountText = document.getElementById('activeCountText');
+      const activeProgressFill = document.getElementById('activeProgressFill');
+      const lastResultTile = document.getElementById('lastResultTile');
+      const lastSpinShort = document.getElementById('lastSpinShort');
+      const lastSpinSub = document.getElementById('lastSpinSub');
+
+      const drawer = document.getElementById('drawer');
+      const drawerToggle = document.getElementById('drawerToggle');
+      const historyBadgeCount = document.getElementById('historyBadgeCount');
+      const tabHistoryCount = document.getElementById('tabHistoryCount');
+      const searchInput = document.getElementById('searchInput');
+      const searchClearBtn = document.getElementById('searchClearBtn');
+      const itemList = document.getElementById('itemList');
+      const historyList = document.getElementById('historyList');
+      const restoreAllBtn = document.getElementById('restoreAllBtn');
+      const quickRestoreBtn = document.getElementById('quickRestoreBtn');
+      const quickRestoreText = document.getElementById('quickRestoreText');
+      const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+
+      const resultModal = document.getElementById('resultModal');
+      const sheetAccentBar = document.getElementById('sheetAccentBar');
+      const resultTitle = document.getElementById('resultTitle');
+      const clubResultCard = document.getElementById('clubResultCard');
+      const countryResultCard = document.getElementById('countryResultCard');
+      const resultClubCanvas = document.getElementById('resultClubCanvas');
+      const resultFlagCanvas = document.getElementById('resultFlagCanvas');
+      const resultClubName = document.getElementById('resultClubName');
+      const resultCountryName = document.getElementById('resultCountryName');
+      const spinAgainBtn = document.getElementById('spinAgainBtn');
+      const hideWinnerBtn = document.getElementById('hideWinnerBtn');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const toast = document.getElementById('toast');
+
+      function loadState() {
+        const defaults = { mode: 'both', sound: true, hiddenIds: [], history: [] };
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaults;
+          const parsed = JSON.parse(raw);
+          const validModes = ['both', 'club', 'country'];
+          return {
+            mode: validModes.includes(parsed.mode) ? parsed.mode : 'both',
+            sound: typeof parsed.sound === 'boolean' ? parsed.sound : true,
+            hiddenIds: Array.isArray(parsed.hiddenIds) ? parsed.hiddenIds : [],
+            history: Array.isArray(parsed.history) ? parsed.history.slice(0, 30) : []
+          };
+        } catch (err) {
+          return defaults;
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Bỏ qua nếu bộ nhớ đầy hoặc bị chặn
+        }
+      }
+
+      const state = loadState();
+      let wheelAngle = 0;
+      let isSpinning = false;
+      let lastTickIndex = -1;
+      let currentWinner = null;
+      let pointerTickTimer = null;
+      let toastTimer = null;
+      let listSearch = '';
+      let listFilter = 'all'; // 'all' | 'on' | 'off'
+
+      // Vuốt / kéo trực tiếp trên vòng xoay
+      let isDragging = false;
+      let dragPointerId = null;
+      let dragLastAngle = 0;
+      let dragLastTime = 0;
+      let dragVelocity = 0;
+      let dragTotalMoved = 0;
+
+      function normalizeAngle(a) {
+        return ((a % TWO_PI) + TWO_PI) % TWO_PI;
+      }
+
+      function getActiveItems() {
+        const hiddenSet = new Set(state.hiddenIds);
+        return ITEMS.filter(item => !hiddenSet.has(item.id));
+      }
+
+      function segmentColorForIndex(index, total) {
+        const hue = (38 + (index / Math.max(1, total)) * 360) % 360;
+        return `hsl(${hue}, 82%, 56%)`;
+      }
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2100);
+      }
+
+      // Lật kim 12 giờ theo đúng chiều chuyển động của vòng tại đỉnh 12 giờ:
+      // - Chiều kim đồng hồ (dir = +1, vòng chạy trái -> phải): mũi kim đẩy sang PHẢI => rotate(-deg)
+      // - Ngược chiều kim đồng hồ (dir = -1, vòng chạy phải -> trái): mũi kim đẩy sang TRÁI => rotate(+deg)
+      function triggerPointerTick(dir = 1, speed = 0) {
+        const direction = dir >= 0 ? 1 : -1;
+        const clampedSpeed = Math.min(Math.max(Math.abs(speed) || 0, 0), 20);
+        const kickDeg = 16 + (clampedSpeed / 20) * 8; // 16deg .. 24deg theo tốc độ
+
+        pointerEl.style.transition = 'transform 0.045s ease-out';
+        pointerEl.style.transform = `rotate(${(-direction * kickDeg).toFixed(2)}deg)`;
+
+        clearTimeout(pointerTickTimer);
+        pointerTickTimer = setTimeout(() => {
+          pointerEl.style.transition = 'transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1)';
+          pointerEl.style.transform = 'rotate(0deg)';
+        }, 60);
+      }
+
+      function resetPointerUpright() {
+        clearTimeout(pointerTickTimer);
+        pointerEl.style.transition = 'transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1)';
+        pointerEl.style.transform = 'rotate(0deg)';
+      }
+
+      // ============================================================
+      // 3. ÂM THANH WEB AUDIO API (KHÔNG CẦN FILE MP3)
+      // ============================================================
+      let audioCtx = null;
+
+      function ensureAudio() {
+        if (!state.sound) return null;
+        try {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return null;
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => { });
+          }
+          return audioCtx;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function playTickSound() {
+        const ac = ensureAudio();
+        if (!ac) return;
+        try {
+          const now = ac.currentTime;
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(920, now);
+          osc.frequency.exponentialRampToValueAtTime(340, now + 0.03);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(now);
+          osc.stop(now + 0.04);
+        } catch (err) {
+          // Bỏ qua
+        }
+      }
+
+      function playWinSound() {
+        const ac = ensureAudio();
+        if (!ac) return;
+        try {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          const now = ac.currentTime;
+          notes.forEach((freq, idx) => {
+            const osc = ac.createOscillator();
+            const gain = ac.createGain();
+            const start = now + idx * 0.085;
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, start);
+            gain.gain.setValueAtTime(0.001, start);
+            gain.gain.linearRampToValueAtTime(0.11, start + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, start + 0.36);
+            osc.connect(gain);
+            gain.connect(ac.destination);
+            osc.start(start);
+            osc.stop(start + 0.38);
+          });
+        } catch (err) {
+          // Bỏ qua
+        }
+      }
+
+      // ============================================================
+      // 4. CONFETTI MẢNH SANG TRỌNG (TÔN TRỌNG PREFERS-REDUCED-MOTION)
+      // ============================================================
+      let confettiRaf = null;
+      let confettiParticles = [];
+
+      function launchConfetti(primaryColor) {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          return;
+        }
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        confettiCanvas.width = Math.round(w * dpr);
+        confettiCanvas.height = Math.round(h * dpr);
+        confettiCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const palette = [primaryColor, '#c89b3c', '#f5e2aa', '#ffffff', '#0f1419'];
+        confettiParticles = [];
+        const count = 64;
+        for (let i = 0; i < count; i++) {
+          const fromLeft = i % 2 === 0;
+          const speed = 5 + Math.random() * 8;
+          const angle = fromLeft
+            ? (-Math.PI * 0.42 + Math.random() * 0.36)
+            : (-Math.PI * 0.58 - Math.random() * 0.36);
+          confettiParticles.push({
+            x: fromLeft ? w * 0.24 : w * 0.76,
+            y: h * 0.42 + (Math.random() - 0.5) * 40,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2,
+            w: 5 + Math.random() * 6,
+            h: 3 + Math.random() * 4,
+            rot: Math.random() * TWO_PI,
+            vRot: (Math.random() - 0.5) * 0.24,
+            color: palette[i % palette.length],
+            alpha: 1
+          });
+        }
+
+        const startAt = performance.now();
+        if (confettiRaf) cancelAnimationFrame(confettiRaf);
+
+        const tick = (now) => {
+          const age = now - startAt;
+          confettiCtx.clearRect(0, 0, w, h);
+
+          let alive = 0;
+          for (let i = 0; i < confettiParticles.length; i++) {
+            const p = confettiParticles[i];
+            p.vy += 0.22;
+            p.vx *= 0.99;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += p.vRot;
+            if (age > 1100) {
+              p.alpha = Math.max(0, p.alpha - 0.025);
+            }
+            if (p.alpha > 0.01 && p.y < h + 24) {
+              alive++;
+              confettiCtx.save();
+              confettiCtx.globalAlpha = p.alpha;
+              confettiCtx.translate(p.x, p.y);
+              confettiCtx.rotate(p.rot);
+              confettiCtx.fillStyle = p.color;
+              confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+              confettiCtx.restore();
+            }
+          }
+
+          if (alive > 0 && age < 2600) {
+            confettiRaf = requestAnimationFrame(tick);
+          } else {
+            confettiCtx.clearRect(0, 0, w, h);
+            confettiRaf = null;
+          }
+        };
+
+        confettiRaf = requestAnimationFrame(tick);
+      }
+
+      // ============================================================
+      // 5. TẢI TRƯỚC ẢNH CỜ (FLAGCDN) & LOGO CLB (CORS + FALLBACK)
+      // ============================================================
+      const logoCache = new Map();
+      const flagCache = new Map();
+      let redrawScheduled = false;
+
+      function getFlagUrl(cc) {
+        return `https://flagcdn.com/w160/${cc.toLowerCase()}.png`;
+      }
+
+      function requestAssetRedraw() {
+        if (redrawScheduled) return;
+        redrawScheduled = true;
+        requestAnimationFrame(() => {
+          redrawScheduled = false;
+          if (!isSpinning) drawWheel();
+          if (resultModal.classList.contains('open') && currentWinner) {
+            drawHiDPICanvas(resultClubCanvas, (c, x, y, r) => drawClubBadge(c, currentWinner, x, y, r));
+            drawHiDPICanvas(resultFlagCanvas, (c, x, y, r) => drawFlagCircle(c, currentWinner.cc, x, y, r));
+          }
+        });
+      }
+
+      function loadClubLogo(item) {
+        const urls = Array.isArray(item.logoUrls) ? item.logoUrls : [];
+        if (urls.length === 0) {
+          logoCache.set(item.id, { status: 'error', img: null, url: '' });
+          return;
+        }
+        const entry = { status: 'loading', img: null, url: urls[0] };
+        logoCache.set(item.id, entry);
+
+        const tryUrl = (idx) => {
+          if (idx >= urls.length) {
+            entry.status = 'error';
+            entry.img = null;
+            return;
+          }
+          const src = urls[idx];
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.referrerPolicy = 'no-referrer';
+          img.decoding = 'async';
+
+          img.onload = () => {
+            if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+              entry.status = 'loaded';
+              entry.img = img;
+              entry.url = src;
+              requestAssetRedraw();
+            } else {
+              tryUrl(idx + 1);
+            }
+          };
+
+          img.onerror = () => {
+            tryUrl(idx + 1);
+          };
+
+          img.src = src;
+        };
+
+        tryUrl(0);
+      }
+
+      function loadCountryFlag(cc) {
+        if (flagCache.has(cc)) return;
+        const src = getFlagUrl(cc);
+        const entry = { status: 'loading', img: null, url: src };
+        flagCache.set(cc, entry);
+
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.referrerPolicy = 'no-referrer';
+        img.decoding = 'async';
+
+        img.onload = () => {
+          if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+            entry.status = 'loaded';
+            entry.img = img;
+            requestAssetRedraw();
+          } else {
+            entry.status = 'error';
+          }
+        };
+
+        img.onerror = () => {
+          entry.status = 'error';
+        };
+
+        img.src = src;
+      }
+
+      function preloadAllAssets() {
+        ITEMS.forEach(item => {
+          loadClubLogo(item);
+          loadCountryFlag(item.cc);
+        });
+      }
+
+      function attachFallbackImg(container, urls, className, alt) {
+        if (!Array.isArray(urls) || urls.length === 0) return;
+        const img = document.createElement('img');
+        img.className = className;
+        img.alt = alt;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.crossOrigin = 'anonymous';
+        img.referrerPolicy = 'no-referrer';
+
+        let idx = 0;
+        img.onload = () => {
+          if (img.naturalWidth > 0) img.classList.add('loaded');
+        };
+        img.onerror = () => {
+          idx += 1;
+          if (idx < urls.length) {
+            img.src = urls[idx];
+          } else {
+            img.remove();
+          }
+        };
+        img.src = urls[0];
+        container.appendChild(img);
+      }
+
+      // ============================================================
+      // 6. VẼ HUY HIỆU CLB & CỜ QUỐC GIA (ẢNH THẬT + FALLBACK VECTOR)
+      // ============================================================
+      function drawClubBadge(c, item, x, y, r) {
+        const entry = logoCache.get(item.id);
+        if (entry && entry.status === 'loaded' && entry.img && entry.img.complete && entry.img.naturalWidth > 0) {
+          try {
+            c.save();
+            c.translate(x, y);
+
+            c.beginPath();
+            c.arc(0, 0, r * 1.02, 0, TWO_PI);
+            c.fillStyle = 'rgba(255, 255, 255, 0.92)';
+            c.fill();
+            c.lineWidth = Math.max(0.9, r * 0.08);
+            c.strokeStyle = 'rgba(15, 20, 25, 0.14)';
+            c.stroke();
+
+            const iw = entry.img.naturalWidth;
+            const ih = entry.img.naturalHeight;
+            const box = r * 1.66;
+            const scale = Math.min(box / iw, box / ih);
+            const dw = iw * scale;
+            const dh = ih * scale;
+            c.drawImage(entry.img, -dw / 2, -dh / 2, dw, dh);
+
+            c.restore();
+            return;
+          } catch (err) {
+            entry.status = 'error';
+            entry.img = null;
+          }
+        }
+
+        c.save();
+        c.translate(x, y);
+
+        c.beginPath();
+        c.moveTo(0, -r * 0.96);
+        c.lineTo(r * 0.84, -r * 0.62);
+        c.lineTo(r * 0.72, r * 0.25);
+        c.quadraticCurveTo(r * 0.42, r * 0.82, 0, r * 0.98);
+        c.quadraticCurveTo(-r * 0.42, r * 0.82, -r * 0.72, r * 0.25);
+        c.lineTo(-r * 0.84, -r * 0.62);
+        c.closePath();
+
+        c.save();
+        c.clip();
+        c.fillStyle = item.c1;
+        c.fillRect(-r, -r, r * 2, r * 2);
+        c.fillStyle = item.c2;
+        c.beginPath();
+        c.moveTo(-r * 0.15, -r);
+        c.lineTo(r, -r);
+        c.lineTo(r, r);
+        c.lineTo(-r * 0.55, r);
+        c.closePath();
+        c.fill();
+        const hl = c.createLinearGradient(0, -r, 0, r);
+        hl.addColorStop(0, 'rgba(255,255,255,0.28)');
+        hl.addColorStop(0.5, 'rgba(255,255,255,0.0)');
+        hl.addColorStop(1, 'rgba(0,0,0,0.22)');
+        c.fillStyle = hl;
+        c.fillRect(-r, -r, r * 2, r * 2);
+        c.restore();
+
+        c.lineWidth = Math.max(1.2, r * 0.11);
+        c.strokeStyle = 'rgba(255,255,255,0.92)';
+        c.stroke();
+
+        c.fillStyle = item.txt;
+        const fontSize = Math.max(6.5, item.abbr.length === 2 ? r * 0.64 : r * 0.52);
+        c.font = `800 ${fontSize}px "Newsreader", Georgia, "Times New Roman", serif`;
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.lineWidth = Math.max(1.2, r * 0.12);
+        c.strokeStyle = (item.txt === '#FFFFFF' || item.txt === '#EDBB00' || item.txt === '#F0BC42' || item.txt === '#FDB912' || item.txt === '#FEE505' || item.txt === '#F3D459')
+          ? 'rgba(0,0,0,0.68)' : 'rgba(255,255,255,0.75)';
+        c.strokeText(item.abbr, 0, -r * 0.02);
+        c.fillText(item.abbr, 0, -r * 0.02);
+
+        c.restore();
+      }
+
+      function drawStar(c, cx, cy, spikes, outerR, innerR, fill) {
+        let rot = (Math.PI / 2) * 3;
+        const step = Math.PI / spikes;
+        c.beginPath();
+        c.moveTo(cx, cy - outerR);
+        for (let i = 0; i < spikes; i++) {
+          c.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+          rot += step;
+          c.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+          rot += step;
+        }
+        c.closePath();
+        c.fillStyle = fill;
+        c.fill();
+      }
+
+      function drawFlagCircle(c, cc, x, y, r) {
+        c.save();
+        c.translate(x, y);
+        c.beginPath();
+        c.arc(0, 0, r, 0, TWO_PI);
+        c.closePath();
+        c.save();
+        c.clip();
+
+        let drewRealFlag = false;
+        const flagEntry = flagCache.get(cc);
+        if (flagEntry && flagEntry.status === 'loaded' && flagEntry.img && flagEntry.img.complete && flagEntry.img.naturalWidth > 0) {
+          try {
+            const iw = flagEntry.img.naturalWidth;
+            const ih = flagEntry.img.naturalHeight;
+            const d = r * 2;
+            const scale = Math.max(d / iw, d / ih);
+            const dw = iw * scale;
+            const dh = ih * scale;
+            c.drawImage(flagEntry.img, -dw / 2, -dh / 2, dw, dh);
+            drewRealFlag = true;
+          } catch (err) {
+            flagEntry.status = 'error';
+            flagEntry.img = null;
+          }
+        }
+
+        if (!drewRealFlag) {
+          const d = r * 2;
+          const h3 = d / 3;
+          const w3 = d / 3;
+
+          switch (cc) {
+            case 'CO':
+              c.fillStyle = '#FCD116'; c.fillRect(-r, -r, d, r);
+              c.fillStyle = '#003893'; c.fillRect(-r, 0, d, r * 0.5);
+              c.fillStyle = '#CE1126'; c.fillRect(-r, r * 0.5, d, r * 0.5);
+              break;
+            case 'NO':
+              c.fillStyle = '#BA0C2F'; c.fillRect(-r, -r, d, d);
+              c.fillStyle = '#FFFFFF'; c.fillRect(-r * 0.42, -r, r * 0.42, d); c.fillRect(-r, -r * 0.22, d, r * 0.44);
+              c.fillStyle = '#00205B'; c.fillRect(-r * 0.31, -r, r * 0.2, d); c.fillRect(-r, -r * 0.11, d, r * 0.22);
+              break;
+            case 'JP':
+              c.fillStyle = '#FFFFFF'; c.fillRect(-r, -r, d, d);
+              c.fillStyle = '#BC002D'; c.beginPath(); c.arc(0, 0, r * 0.52, 0, TWO_PI); c.fill();
+              break;
+            case 'NG':
+              c.fillStyle = '#008751'; c.fillRect(-r, -r, w3, d); c.fillRect(-r + w3 * 2, -r, w3, d);
+              c.fillStyle = '#FFFFFF'; c.fillRect(-r + w3, -r, w3, d);
+              break;
+            case 'AT':
+              c.fillStyle = '#ED2939'; c.fillRect(-r, -r, d, h3); c.fillRect(-r, -r + h3 * 2, d, h3);
+              c.fillStyle = '#FFFFFF'; c.fillRect(-r, -r + h3, d, h3);
+              break;
+            case 'DK':
+              c.fillStyle = '#C8102E'; c.fillRect(-r, -r, d, d);
+              c.fillStyle = '#FFFFFF'; c.fillRect(-r * 0.36, -r, r * 0.26, d); c.fillRect(-r, -r * 0.13, d, r * 0.26);
+              break;
+            case 'IT':
+              c.fillStyle = '#009246'; c.fillRect(-r, -r, w3, d);
+              c.fillStyle = '#FFFFFF'; c.fillRect(-r + w3, -r, w3, d);
+              c.fillStyle = '#CE2B37'; c.fillRect(-r + w3 * 2, -r, w3, d);
+              break;
+            case 'BE':
+              c.fillStyle = '#111111'; c.fillRect(-r, -r, w3, d);
+              c.fillStyle = '#FAE042'; c.fillRect(-r + w3, -r, w3, d);
+              c.fillStyle = '#ED2939'; c.fillRect(-r + w3 * 2, -r, w3, d);
+              break;
+            case 'NL':
+              c.fillStyle = '#AE1C28'; c.fillRect(-r, -r, d, h3);
+              c.fillStyle = '#FFFFFF'; c.fillRect(-r, -r + h3, d, h3);
+              c.fillStyle = '#21468B'; c.fillRect(-r, -r + h3 * 2, d, h3);
+              break;
+            case 'FR':
+              c.fillStyle = '#0055A4'; c.fillRect(-r, -r, w3, d);
+              c.fillStyle = '#FFFFFF'; c.fillRect(-r + w3, -r, w3, d);
+              c.fillStyle = '#EF4135'; c.fillRect(-r + w3 * 2, -r, w3, d);
+              break;
+            case 'HR':
+              c.fillStyle = '#FF0000'; c.fillRect(-r, -r, d, h3);
+              c.fillStyle = '#FFFFFF'; c.fillRect(-r, -r + h3, d, h3);
+              c.fillStyle = '#171796'; c.fillRect(-r, -r + h3 * 2, d, h3);
+              for (let row = 0; row < 3; row++) {
+                for (let col = 0; col < 3; col++) {
+                  c.fillStyle = (row + col) % 2 === 0 ? '#FF0000' : '#FFFFFF';
+                  c.fillRect(-r * 0.27 + col * r * 0.18, -r * 0.27 + row * r * 0.18, r * 0.18, r * 0.18);
+                }
+              }
+              break;
+            case 'BR':
+              c.fillStyle = '#009C3B'; c.fillRect(-r, -r, d, d);
+              c.fillStyle = '#FFDF00';
+              c.beginPath(); c.moveTo(0, -r * 0.68); c.lineTo(r * 0.82, 0); c.lineTo(0, r * 0.68); c.lineTo(-r * 0.82, 0); c.closePath(); c.fill();
+              c.fillStyle = '#002776'; c.beginPath(); c.arc(0, 0, r * 0.36, 0, TWO_PI); c.fill();
+              c.strokeStyle = '#FFFFFF'; c.lineWidth = r * 0.08;
+              c.beginPath(); c.arc(0, r * 0.18, r * 0.42, Math.PI * 1.15, Math.PI * 1.85); c.stroke();
+              break;
+            case 'SE':
+              c.fillStyle = '#006AA7'; c.fillRect(-r, -r, d, d);
+              c.fillStyle = '#FECC00'; c.fillRect(-r * 0.38, -r, r * 0.28, d); c.fillRect(-r, -r * 0.14, d, r * 0.28);
+              break;
+            case 'SN':
+              c.fillStyle = '#00853F'; c.fillRect(-r, -r, w3, d);
+              c.fillStyle = '#FDEF42'; c.fillRect(-r + w3, -r, w3, d);
+              c.fillStyle = '#E31B23'; c.fillRect(-r + w3 * 2, -r, w3, d);
+              drawStar(c, 0, 0, 5, r * 0.26, r * 0.11, '#00853F');
+              break;
+            case 'MX':
+              c.fillStyle = '#006847'; c.fillRect(-r, -r, w3, d);
+              c.fillStyle = '#FFFFFF'; c.fillRect(-r + w3, -r, w3, d);
+              c.fillStyle = '#CE1126'; c.fillRect(-r + w3 * 2, -r, w3, d);
+              c.fillStyle = '#7A4F2A'; c.beginPath(); c.arc(0, 0, r * 0.22, 0, TWO_PI); c.fill();
+              break;
+            case 'UY':
+              c.fillStyle = '#FFFFFF'; c.fillRect(-r, -r, d, d);
+              c.fillStyle = '#0038A8';
+              for (let i = 1; i < 9; i += 2) c.fillRect(-r, -r + (d / 9) * i, d, d / 9);
+              c.fillStyle = '#FFFFFF'; c.fillRect(-r, -r, r, r * 0.95);
+              c.fillStyle = '#FCD116'; c.beginPath(); c.arc(-r * 0.38, -r * 0.38, r * 0.26, 0, TWO_PI); c.fill();
+              break;
+            case 'IE':
+              c.fillStyle = '#169B62'; c.fillRect(-r, -r, w3, d);
+              c.fillStyle = '#FFFFFF'; c.fillRect(-r + w3, -r, w3, d);
+              c.fillStyle = '#FF883E'; c.fillRect(-r + w3 * 2, -r, w3, d);
+              break;
+            case 'ES':
+              c.fillStyle = '#AA151B'; c.fillRect(-r, -r, d, r * 0.5); c.fillRect(-r, r * 0.5, d, r * 0.5);
+              c.fillStyle = '#F1BF00'; c.fillRect(-r, -r * 0.5, d, r);
+              c.fillStyle = '#AA151B'; c.fillRect(-r * 0.42, -r * 0.18, r * 0.24, r * 0.34);
+              break;
+            case 'AR':
+              c.fillStyle = '#74ACDF'; c.fillRect(-r, -r, d, h3); c.fillRect(-r, -r + h3 * 2, d, h3);
+              c.fillStyle = '#FFFFFF'; c.fillRect(-r, -r + h3, d, h3);
+              c.fillStyle = '#F6B40E'; c.beginPath(); c.arc(0, 0, r * 0.22, 0, TWO_PI); c.fill();
+              break;
+            case 'CH':
+              c.fillStyle = '#D52B1E'; c.fillRect(-r, -r, d, d);
+              c.fillStyle = '#FFFFFF'; c.fillRect(-r * 0.18, -r * 0.55, r * 0.36, r * 1.1); c.fillRect(-r * 0.55, -r * 0.18, r * 1.1, r * 0.36);
+              break;
+            case 'KR':
+              c.fillStyle = '#FFFFFF'; c.fillRect(-r, -r, d, d);
+              c.fillStyle = '#CD2E3A'; c.beginPath(); c.arc(0, 0, r * 0.44, Math.PI, 0); c.fill();
+              c.fillStyle = '#0047A0'; c.beginPath(); c.arc(0, 0, r * 0.44, 0, Math.PI); c.fill();
+              c.fillStyle = '#CD2E3A'; c.beginPath(); c.arc(-r * 0.22, 0, r * 0.22, 0, TWO_PI); c.fill();
+              c.fillStyle = '#0047A0'; c.beginPath(); c.arc(r * 0.22, 0, r * 0.22, 0, TWO_PI); c.fill();
+              break;
+            case 'GB-ENG':
+              c.fillStyle = '#FFFFFF'; c.fillRect(-r, -r, d, d);
+              c.fillStyle = '#CF142B'; c.fillRect(-r * 0.18, -r, r * 0.36, d); c.fillRect(-r, -r * 0.18, d, r * 0.36);
+              break;
+            case 'PT':
+              c.fillStyle = '#006600'; c.fillRect(-r, -r, r * 0.82, d);
+              c.fillStyle = '#FF0000'; c.fillRect(-r * 0.18, -r, r * 1.18, d);
+              c.fillStyle = '#FFFF00'; c.beginPath(); c.arc(-r * 0.18, 0, r * 0.32, 0, TWO_PI); c.fill();
+              c.fillStyle = '#FF0000'; c.beginPath(); c.arc(-r * 0.18, 0, r * 0.2, 0, TWO_PI); c.fill();
+              break;
+            case 'MA':
+              c.fillStyle = '#C1272D'; c.fillRect(-r, -r, d, d);
+              c.strokeStyle = '#006233'; c.lineWidth = r * 0.12;
+              c.beginPath();
+              for (let i = 0; i < 6; i++) {
+                const a = -Math.PI / 2 + i * (TWO_PI * 2 / 5);
+                if (i === 0) c.moveTo(Math.cos(a) * r * 0.45, Math.sin(a) * r * 0.45);
+                else c.lineTo(Math.cos(a) * r * 0.45, Math.sin(a) * r * 0.45);
+              }
+              c.stroke();
+              break;
+            case 'PL':
+              c.fillStyle = '#FFFFFF'; c.fillRect(-r, -r, d, r);
+              c.fillStyle = '#DC143C'; c.fillRect(-r, 0, d, r);
+              break;
+            case 'US':
+              c.fillStyle = '#FFFFFF'; c.fillRect(-r, -r, d, d);
+              c.fillStyle = '#B22234';
+              for (let i = 0; i < 13; i += 2) c.fillRect(-r, -r + (d / 13) * i, d, d / 13);
+              c.fillStyle = '#3C3B6E'; c.fillRect(-r, -r, r * 1.05, r * 1.05);
+              c.fillStyle = '#FFFFFF';
+              for (let gy = 0; gy < 3; gy++) {
+                for (let gx = 0; gx < 3; gx++) {
+                  c.beginPath();
+                  c.arc(-r * 0.72 + gx * r * 0.28, -r * 0.68 + gy * r * 0.28, r * 0.06, 0, TWO_PI);
+                  c.fill();
+                }
+              }
+              break;
+            case 'DE':
+              c.fillStyle = '#111111'; c.fillRect(-r, -r, d, h3);
+              c.fillStyle = '#DD0000'; c.fillRect(-r, -r + h3, d, h3);
+              c.fillStyle = '#FFCE00'; c.fillRect(-r, -r + h3 * 2, d, h3);
+              break;
+            case 'TR':
+              c.fillStyle = '#E30A17'; c.fillRect(-r, -r, d, d);
+              c.fillStyle = '#FFFFFF'; c.beginPath(); c.arc(-r * 0.14, 0, r * 0.42, 0, TWO_PI); c.fill();
+              c.fillStyle = '#E30A17'; c.beginPath(); c.arc(-r * 0.02, 0, r * 0.34, 0, TWO_PI); c.fill();
+              drawStar(c, r * 0.34, 0, 5, r * 0.2, r * 0.085, '#FFFFFF');
+              break;
+            case 'CL':
+              c.fillStyle = '#FFFFFF'; c.fillRect(-r, -r, d, r);
+              c.fillStyle = '#D52B1E'; c.fillRect(-r, 0, d, r);
+              c.fillStyle = '#0039A6'; c.fillRect(-r, -r, r, r);
+              drawStar(c, -r * 0.44, -r * 0.42, 5, r * 0.26, r * 0.11, '#FFFFFF');
+              break;
+            case 'CI':
+              c.fillStyle = '#F77F00'; c.fillRect(-r, -r, w3, d);
+              c.fillStyle = '#FFFFFF'; c.fillRect(-r + w3, -r, w3, d);
+              c.fillStyle = '#009E60'; c.fillRect(-r + w3 * 2, -r, w3, d);
+              break;
+            case 'VN':
+              c.fillStyle = '#DA251D'; c.fillRect(-r, -r, d, d);
+              drawStar(c, 0, r * 0.03, 5, r * 0.56, r * 0.22, '#FFCD00');
+              break;
+            case 'AU':
+              c.fillStyle = '#00008B'; c.fillRect(-r, -r, d, d);
+              c.fillStyle = '#FFFFFF'; c.fillRect(-r, -r * 0.58, r, r * 0.22); c.fillRect(-r * 0.61, -r, r * 0.22, r);
+              c.fillStyle = '#FF0000'; c.fillRect(-r, -r * 0.53, r, r * 0.12); c.fillRect(-r * 0.56, -r, r * 0.12, r);
+              drawStar(c, r * 0.44, -r * 0.34, 6, r * 0.12, r * 0.05, '#FFFFFF');
+              drawStar(c, r * 0.38, r * 0.34, 6, r * 0.12, r * 0.05, '#FFFFFF');
+              drawStar(c, -r * 0.36, r * 0.36, 7, r * 0.2, r * 0.08, '#FFFFFF');
+              break;
+            case 'CM':
+              c.fillStyle = '#007A5E'; c.fillRect(-r, -r, w3, d);
+              c.fillStyle = '#CE1126'; c.fillRect(-r + w3, -r, w3, d);
+              c.fillStyle = '#FCD116'; c.fillRect(-r + w3 * 2, -r, w3, d);
+              drawStar(c, 0, 0, 5, r * 0.25, r * 0.1, '#FCD116');
+              break;
+            case 'GB-SCT':
+              c.fillStyle = '#005EB8'; c.fillRect(-r, -r, d, d);
+              c.strokeStyle = '#FFFFFF'; c.lineWidth = r * 0.34;
+              c.beginPath();
+              c.moveTo(-r, -r); c.lineTo(r, r);
+              c.moveTo(r, -r); c.lineTo(-r, r);
+              c.stroke();
+              break;
+            case 'GB-WLS':
+              c.fillStyle = '#FFFFFF'; c.fillRect(-r, -r, d, r);
+              c.fillStyle = '#00AB39'; c.fillRect(-r, 0, d, r);
+              c.fillStyle = '#D30731';
+              c.beginPath();
+              c.moveTo(-r * 0.68, r * 0.08);
+              c.quadraticCurveTo(-r * 0.45, -r * 0.14, -r * 0.18, -r * 0.08);
+              c.lineTo(-r * 0.34, -r * 0.46);
+              c.lineTo(-r * 0.02, -r * 0.24);
+              c.lineTo(r * 0.18, -r * 0.48);
+              c.lineTo(r * 0.16, -r * 0.14);
+              c.lineTo(r * 0.42, -r * 0.36);
+              c.lineTo(r * 0.62, -r * 0.28);
+              c.lineTo(r * 0.48, -r * 0.16);
+              c.lineTo(r * 0.64, -r * 0.08);
+              c.lineTo(r * 0.36, -r * 0.02);
+              c.lineTo(r * 0.46, r * 0.28);
+              c.lineTo(r * 0.34, r * 0.28);
+              c.lineTo(r * 0.22, r * 0.06);
+              c.lineTo(r * 0.14, r * 0.34);
+              c.lineTo(r * 0.02, r * 0.34);
+              c.lineTo(r * 0.04, r * 0.12);
+              c.lineTo(-r * 0.16, r * 0.14);
+              c.lineTo(-r * 0.22, r * 0.36);
+              c.lineTo(-r * 0.34, r * 0.36);
+              c.lineTo(-r * 0.30, r * 0.12);
+              c.lineTo(-r * 0.56, r * 0.22);
+              c.closePath();
+              c.fill();
+              break;
+            case 'IS':
+              c.fillStyle = '#02529C'; c.fillRect(-r, -r, d, d);
+              c.fillStyle = '#FFFFFF'; c.fillRect(-r * 0.42, -r, r * 0.42, d); c.fillRect(-r, -r * 0.22, d, r * 0.44);
+              c.fillStyle = '#DC1E35'; c.fillRect(-r * 0.31, -r, r * 0.2, d); c.fillRect(-r, -r * 0.11, d, r * 0.22);
+              break;
+            default:
+              c.fillStyle = '#475569'; c.fillRect(-r, -r, d, d);
+              break;
+          }
+        }
+
+        const sheen = c.createRadialGradient(-r * 0.3, -r * 0.35, r * 0.05, 0, 0, r);
+        sheen.addColorStop(0, 'rgba(255,255,255,0.22)');
+        sheen.addColorStop(0.65, 'rgba(255,255,255,0)');
+        sheen.addColorStop(1, 'rgba(0,0,0,0.14)');
+        c.fillStyle = sheen;
+        c.fillRect(-r, -r, r * 2, r * 2);
+
+        c.restore();
+        c.lineWidth = Math.max(1.1, r * 0.1);
+        c.strokeStyle = 'rgba(255,255,255,0.95)';
+        c.stroke();
+        c.lineWidth = Math.max(0.7, r * 0.05);
+        c.strokeStyle = 'rgba(15, 20, 25, 0.2)';
+        c.stroke();
+        c.restore();
+      }
+
+      // ============================================================
+      // 7. VẼ VÒNG XOAY TRÊN CANVAS (60FPS, RETINA/AMOLED DPR)
+      // ============================================================
+      let logicalSize = 360;
+
+      function resizeCanvas() {
+        const rect = wheelStage.getBoundingClientRect();
+        const size = Math.max(200, Math.round(rect.width));
+        const dpr = Math.min(window.devicePixelRatio || 1, 3);
+        logicalSize = size;
+        canvas.width = Math.round(size * dpr);
+        canvas.height = Math.round(size * dpr);
+        canvas.style.width = size + 'px';
+        canvas.style.height = size + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawWheel();
+      }
+
+      function drawWheel() {
+        const size = logicalSize;
+        const cx = size / 2;
+        const cy = size / 2;
+        const outerBezelR = size * 0.5;
+        const wheelR = size * 0.452;
+        const centerCapR = size * 0.125;
+
+        ctx.clearRect(0, 0, size, size);
+
+        const active = getActiveItems();
+        if (active.length === 0) {
+          ctx.fillStyle = '#f1f0eb';
+          ctx.beginPath();
+          ctx.arc(cx, cy, wheelR, 0, TWO_PI);
+          ctx.fill();
+          ctx.fillStyle = '#475569';
+          ctx.font = '700 16px "Newsreader", Georgia, "Times New Roman", serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('Đã ẩn tất cả ô', cx, cy - 10);
+          return;
+        }
+
+        const n = active.length;
+        const slice = TWO_PI / n;
+
+        for (let i = 0; i < n; i++) {
+          const item = active[i];
+          const startA = wheelAngle + i * slice;
+          const endA = startA + slice;
+          const midA = startA + slice / 2;
+
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.arc(cx, cy, wheelR, startA, endA);
+          ctx.closePath();
+
+          const hue1 = (38 + (i / n) * 360) % 360;
+          const hue2 = (38 + ((i + 0.8) / n) * 360) % 360;
+          const grad = ctx.createRadialGradient(cx, cy, centerCapR * 0.7, cx, cy, wheelR);
+          grad.addColorStop(0, `hsl(${hue1}, 76%, 64%)`);
+          grad.addColorStop(0.55, `hsl(${hue1}, 84%, 56%)`);
+          grad.addColorStop(1, `hsl(${hue2}, 86%, 48%)`);
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.42)';
+          ctx.lineWidth = n > 20 ? 1 : 1.5;
+          ctx.stroke();
+
+          const chordOuter = 2 * (wheelR * 0.86) * Math.sin(slice / 2);
+          const chordInner = 2 * (wheelR * 0.62) * Math.sin(slice / 2);
+          const clubR = Math.max(7.2, Math.min(wheelR * 0.088, chordOuter * 0.44));
+          const flagR = Math.max(6.2, Math.min(wheelR * 0.072, chordInner * 0.44));
+
+          const outerDist = state.mode === 'club' ? wheelR * 0.74 : wheelR * 0.86;
+          const innerDist = state.mode === 'country' ? wheelR * 0.70 : wheelR * 0.62;
+
+          if (state.mode === 'both' || state.mode === 'club') {
+            ctx.save();
+            ctx.translate(cx + Math.cos(midA) * outerDist, cy + Math.sin(midA) * outerDist);
+            ctx.rotate(midA + Math.PI / 2);
+            drawClubBadge(ctx, item, 0, 0, state.mode === 'club' ? clubR * 1.25 : clubR);
+            ctx.restore();
+          }
+
+          if (state.mode === 'both' || state.mode === 'country') {
+            ctx.save();
+            ctx.translate(cx + Math.cos(midA) * innerDist, cy + Math.sin(midA) * innerDist);
+            ctx.rotate(midA + Math.PI / 2);
+            drawFlagCircle(ctx, item.cc, 0, 0, state.mode === 'country' ? flagR * 1.38 : flagR);
+            ctx.restore();
+          }
+        }
+
+        if (state.mode === 'both') {
+          ctx.beginPath();
+          ctx.arc(cx, cy, wheelR * 0.74, 0, TWO_PI);
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.24)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+
+        // Viền ngoài piano-black bóng 2 bậc
+        const rimWidth = outerBezelR - wheelR;
+        ctx.beginPath();
+        ctx.arc(cx, cy, wheelR + rimWidth * 0.5, 0, TWO_PI);
+        ctx.lineWidth = rimWidth;
+        const rimGrad = ctx.createLinearGradient(0, 0, size, size);
+        rimGrad.addColorStop(0, '#3a404b');
+        rimGrad.addColorStop(0.26, '#14171d');
+        rimGrad.addColorStop(0.65, '#07080a');
+        rimGrad.addColorStop(1, '#262b35');
+        ctx.strokeStyle = rimGrad;
+        ctx.stroke();
+
+        // Highlight bóng trên mép trong viền đen
+        ctx.beginPath();
+        ctx.arc(cx, cy, wheelR, 0, TWO_PI);
+        ctx.lineWidth = 1.8;
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+        ctx.stroke();
+
+        // Bóng đổ mềm quanh tâm tạo chiều sâu nổi khối
+        const innerShadow = ctx.createRadialGradient(cx, cy, centerCapR * 0.8, cx, cy, centerCapR * 1.7);
+        innerShadow.addColorStop(0, 'rgba(0, 0, 0, 0.5)');
+        innerShadow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.beginPath();
+        ctx.arc(cx, cy, centerCapR * 1.7, 0, TWO_PI);
+        ctx.fillStyle = innerShadow;
+        ctx.fill();
+      }
+
+      // ============================================================
+      // 8. TÍNH KẾT QUẢ THEO KIM 12 GIỜ & CƠ CHẾ QUAY MƯỢT (60FPS)
+      // ============================================================
+      function getPointerWinnerIndex(angle, count) {
+        if (count <= 0) return -1;
+        const slice = TWO_PI / count;
+        const rel = normalizeAngle(POINTER_ANGLE - angle);
+        return Math.floor(rel / slice) % count;
+      }
+
+      function fairRandom() {
+        if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+          const buf = new Uint32Array(1);
+          window.crypto.getRandomValues(buf);
+          return buf[0] / 4294967296;
+        }
+        return Math.random();
+      }
+
+      let lastTickSoundAt = 0;
+
+      function emitTickFeedback(nowMs, dir = 1, speed = 0) {
+        triggerPointerTick(dir, speed);
+        if (nowMs - lastTickSoundAt >= 24) {
+          lastTickSoundAt = nowMs;
+          playTickSound();
+        }
+      }
+
+      function setSpinningUI(active) {
+        isSpinning = active;
+        spinBtn.disabled = active;
+        spinBtn.classList.toggle('spinning', active);
+        spinBtnLabel.textContent = active ? 'QUAY...' : 'QUAY';
+      }
+
+      function startSpin(initialVelocity = 0) {
+        if (isSpinning) return;
+        const active = getActiveItems();
+        if (active.length === 0) {
+          showToast('Tất cả ô đang bị ẩn. Hãy khôi phục ô trước khi quay!');
+          return;
+        }
+
+        ensureAudio();
+        closeModal();
+        setSpinningUI(true);
+
+        const n = active.length;
+        const slice = TWO_PI / n;
+        const hasSwipe = Math.abs(initialVelocity) > 0.5;
+        const dir = hasSwipe ? (initialVelocity >= 0 ? 1 : -1) : 1;
+
+        const targetIdx = Math.floor(fairRandom() * n);
+        const desiredRel = (targetIdx + 0.12 + fairRandom() * 0.76) * slice;
+        const targetModAngle = normalizeAngle(POINTER_ANGLE - desiredRel);
+        const currentModAngle = normalizeAngle(wheelAngle);
+        const deltaToTarget = dir > 0
+          ? normalizeAngle(targetModAngle - currentModAngle)
+          : -normalizeAngle(currentModAngle - targetModAngle);
+
+        const swipeSpeed = Math.min(Math.abs(initialVelocity), 18);
+        const extraTurns = hasSwipe
+          ? Math.max(4, Math.min(8, Math.round(4 + swipeSpeed * 0.25)))
+          : (5 + Math.floor(fairRandom() * 3));
+        const totalDelta = dir * extraTurns * TWO_PI + deltaToTarget;
+        const duration = hasSwipe
+          ? Math.min(5800, Math.max(4000, 4000 + swipeSpeed * 100))
+          : (4300 + fairRandom() * 1300);
+
+        const startAngle = wheelAngle;
+        const startTime = performance.now();
+        let prevAngle = wheelAngle;
+        let prevTime = startTime;
+        lastTickIndex = getPointerWinnerIndex(wheelAngle, n);
+
+        const step = (now) => {
+          const elapsed = now - startTime;
+          const t = Math.min(1, elapsed / duration);
+          const eased = 1 - Math.pow(1 - t, 4);
+          const newAngle = startAngle + totalDelta * eased;
+          const frameDelta = newAngle - prevAngle;
+          const frameDt = Math.max(0.008, (now - prevTime) / 1000);
+          const frameSpeed = Math.abs(frameDelta / frameDt);
+          const frameDir = frameDelta === 0 ? dir : (frameDelta > 0 ? 1 : -1);
+
+          wheelAngle = newAngle;
+          prevAngle = newAngle;
+          prevTime = now;
+          drawWheel();
+
+          const liveActive = getActiveItems();
+          const currentIdx = getPointerWinnerIndex(wheelAngle, liveActive.length);
+          if (liveActive.length > 1 && currentIdx !== lastTickIndex) {
+            lastTickIndex = currentIdx;
+            emitTickFeedback(now, frameDir, frameSpeed);
+          }
+
+          if (t < 1) {
+            requestAnimationFrame(step);
+          } else {
+            wheelAngle = startAngle + totalDelta;
+            drawWheel();
+            resetPointerUpright();
+            setSpinningUI(false);
+
+            const finalActive = getActiveItems();
+            if (finalActive.length === 0) return;
+            const winIdx = getPointerWinnerIndex(wheelAngle, finalActive.length);
+            const winner = finalActive[winIdx >= 0 ? winIdx : 0];
+            const accentColor = segmentColorForIndex(winIdx, finalActive.length);
+            recordHistory(winner);
+            playWinSound();
+            launchConfetti(accentColor);
+            openResultModal(winner, accentColor);
+          }
+        };
+
+        requestAnimationFrame(step);
+      }
+
+      // ============================================================
+      // 9. VUỐT / KÉO TRỰC TIẾP TRÊN VÒNG XOAY (TOUCH / POINTER)
+      // ============================================================
+      function getPointerAngleFromCenter(e) {
+        const rect = wheelStage.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        return Math.atan2(e.clientY - cy, e.clientX - cx);
+      }
+
+      function shortestAngleDelta(from, to) {
+        let d = (to - from) % TWO_PI;
+        if (d > Math.PI) d -= TWO_PI;
+        if (d < -Math.PI) d += TWO_PI;
+        return d;
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (isSpinning || getActiveItems().length === 0) return;
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        ensureAudio();
+        isDragging = true;
+        dragPointerId = e.pointerId;
+        dragLastAngle = getPointerAngleFromCenter(e);
+        dragLastTime = performance.now();
+        dragVelocity = 0;
+        dragTotalMoved = 0;
+        lastTickIndex = getPointerWinnerIndex(wheelAngle, getActiveItems().length);
+        try {
+          canvas.setPointerCapture(e.pointerId);
+        } catch (err) {
+          // Bỏ qua
+        }
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!isDragging || e.pointerId !== dragPointerId) return;
+        const now = performance.now();
+        const angle = getPointerAngleFromCenter(e);
+        const delta = shortestAngleDelta(dragLastAngle, angle);
+        const dt = Math.max(0.008, (now - dragLastTime) / 1000);
+        const instantSpeed = Math.abs(delta / dt);
+        const moveDir = delta >= 0 ? 1 : -1;
+
+        wheelAngle += delta;
+        dragTotalMoved += Math.abs(delta);
+        dragVelocity = dragVelocity * 0.45 + (delta / dt) * 0.55;
+        dragLastAngle = angle;
+        dragLastTime = now;
+
+        drawWheel();
+
+        const active = getActiveItems();
+        const idx = getPointerWinnerIndex(wheelAngle, active.length);
+        if (active.length > 1 && idx !== lastTickIndex) {
+          lastTickIndex = idx;
+          emitTickFeedback(now, moveDir, instantSpeed);
+        }
+      });
+
+      function finishDrag(e) {
+        if (!isDragging || e.pointerId !== dragPointerId) return;
+        isDragging = false;
+        try {
+          canvas.releasePointerCapture(e.pointerId);
+        } catch (err) {
+          // Bỏ qua
+        }
+        const staleMs = performance.now() - dragLastTime;
+        const effectiveVel = staleMs > 120 ? 0 : dragVelocity;
+        if (Math.abs(effectiveVel) > 1.2 && dragTotalMoved > 0.08) {
+          startSpin(effectiveVel);
+        } else {
+          resetPointerUpright();
+        }
+        dragPointerId = null;
+      }
+
+      canvas.addEventListener('pointerup', finishDrag);
+      canvas.addEventListener('pointercancel', finishDrag);
+
+      // ============================================================
+      // 10. BẢNG KẾT QUẢ (BOTTOM SHEET) & LỊCH SỬ
+      // ============================================================
+      function drawHiDPICanvas(targetCanvas, drawFn) {
+        if (!targetCanvas) return;
+        const rect = targetCanvas.getBoundingClientRect();
+        const size = Math.max(48, Math.round(rect.width || targetCanvas.clientWidth || 68));
+        const dpr = Math.min(window.devicePixelRatio || 1, 3);
+        targetCanvas.width = Math.round(size * dpr);
+        targetCanvas.height = Math.round(size * dpr);
+        const c = targetCanvas.getContext('2d');
+        c.setTransform(dpr, 0, 0, dpr, 0, 0);
+        c.clearRect(0, 0, size, size);
+        drawFn(c, size / 2, size / 2, size * 0.44);
+      }
+
+      function formatTime(d) {
+        const hh = String(d.getHours()).padStart(2, '0');
+        const mm = String(d.getMinutes()).padStart(2, '0');
+        return `${hh}:${mm}`;
+      }
+
+      function recordHistory(winner) {
+        state.history.unshift({
+          id: winner.id,
+          club: winner.club,
+          abbr: winner.abbr,
+          c1: winner.c1,
+          c2: winner.c2,
+          txt: winner.txt,
+          country: winner.country,
+          cc: winner.cc,
+          mode: state.mode,
+          time: formatTime(new Date())
+        });
+        if (state.history.length > 30) state.history.length = 30;
+        saveState();
+        renderHistoryList();
+      }
+
+      function openResultModal(winner, accentColor) {
+        currentWinner = winner;
+        const numLabel = String(winner.id).padStart(2, '0');
+        const modeTitle = state.mode === 'club' ? 'KẾT QUẢ CLB' :
+          state.mode === 'country' ? 'KẾT QUẢ QUỐC GIA' :
+            'KẾT QUẢ BỐC THĂM';
+        resultTitle.textContent = `${modeTitle} • Ô #${numLabel}`;
+
+        const barColor = accentColor || segmentColorForIndex(winner.id - 1, ITEMS.length);
+        sheetAccentBar.style.background = `linear-gradient(90deg, ${barColor} 0%, #c89b3c 65%, #0f1419 100%)`;
+
+        if (state.mode === 'club') {
+          clubResultCard.style.display = 'flex';
+          countryResultCard.style.display = 'none';
+        } else if (state.mode === 'country') {
+          clubResultCard.style.display = 'none';
+          countryResultCard.style.display = 'flex';
+        } else {
+          clubResultCard.style.display = 'flex';
+          countryResultCard.style.display = 'flex';
+        }
+
+        resultClubName.textContent = winner.club;
+        resultCountryName.textContent = winner.country;
+        drawHiDPICanvas(resultClubCanvas, (c, x, y, r) => drawClubBadge(c, winner, x, y, r));
+        drawHiDPICanvas(resultFlagCanvas, (c, x, y, r) => drawFlagCircle(c, winner.cc, x, y, r));
+        resultModal.classList.add('open');
+      }
+
+      function closeModal() {
+        resultModal.classList.remove('open');
+      }
+
+      // ============================================================
+      // 11. CẬP NHẬT UI, DANH SÁCH 36 Ô (SEARCH/FILTER/SWITCH) & LỊCH SỬ
+      // ============================================================
+      function updateSoundIcon() {
+        soundIconOn.style.display = state.sound ? 'block' : 'none';
+        soundIconOff.style.display = state.sound ? 'none' : 'block';
+        soundToggle.classList.toggle('muted', !state.sound);
+      }
+
+      function updateModeButtons() {
+        const order = ['both', 'club', 'country'];
+        const idx = Math.max(0, order.indexOf(state.mode));
+        segIndicator.style.transform = `translateX(${idx * 100}%)`;
+        document.querySelectorAll('.seg-btn').forEach(btn => {
+          const isActive = btn.dataset.mode === state.mode;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-selected', String(isActive));
+        });
+      }
+
+      function switchPanelTab(tab) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+        document.getElementById('tabItems').style.display = tab === 'items' ? 'block' : 'none';
+        document.getElementById('tabHistory').style.display = tab === 'history' ? 'block' : 'none';
+      }
+
+      function normalizeSearch(str) {
+        return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+      }
+
+      function renderItemList() {
+        const hiddenSet = new Set(state.hiddenIds);
+        const query = normalizeSearch(listSearch.trim());
+        const filtered = ITEMS.filter(item => {
+          const isHidden = hiddenSet.has(item.id);
+          if (listFilter === 'on' && isHidden) return false;
+          if (listFilter === 'off' && !isHidden) return false;
+          if (!query) return true;
+          const hay = normalizeSearch(`${item.club} ${item.abbr} ${item.country}`);
+          return hay.includes(query);
+        });
+
+        if (filtered.length === 0) {
+          itemList.innerHTML = '<div class="empty-state">Không tìm thấy ô nào phù hợp với bộ lọc hiện tại.</div>';
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+        filtered.forEach(item => {
+          const isHidden = hiddenSet.has(item.id);
+          const row = document.createElement('div');
+          row.className = 'list-row' + (isHidden ? ' hidden-item' : '');
+
+          const info = document.createElement('div');
+          info.className = 'row-info';
+
+          const num = document.createElement('span');
+          num.className = 'row-num';
+          num.textContent = String(item.id);
+
+          const swatch = document.createElement('span');
+          swatch.className = 'mini-swatch';
+          swatch.style.background = `linear-gradient(135deg, ${item.c1} 50%, ${item.c2} 50%)`;
+          swatch.style.color = item.txt;
+          swatch.textContent = item.abbr;
+          const logoEntry = logoCache.get(item.id);
+          if (!logoEntry || logoEntry.status !== 'error') {
+            attachFallbackImg(swatch, item.logoUrls, 'mini-logo-img', item.club);
+          }
+
+          const text = document.createElement('div');
+          text.className = 'row-text';
+
+          const clubEl = document.createElement('span');
+          clubEl.className = 'row-club';
+          clubEl.textContent = item.club;
+
+          const countryEl = document.createElement('span');
+          countryEl.className = 'row-country';
+          const flagEntry = flagCache.get(item.cc);
+          if (!flagEntry || flagEntry.status !== 'error') {
+            attachFallbackImg(countryEl, [getFlagUrl(item.cc)], 'mini-flag-img', item.country);
+          }
+          countryEl.appendChild(document.createTextNode(item.country));
+
+          text.appendChild(clubEl);
+          text.appendChild(countryEl);
+          info.appendChild(num);
+          info.appendChild(swatch);
+          info.appendChild(text);
+
+          const sw = document.createElement('button');
+          sw.type = 'button';
+          sw.className = 'switch-btn' + (isHidden ? '' : ' on');
+          sw.setAttribute('role', 'switch');
+          sw.setAttribute('aria-checked', String(!isHidden));
+          sw.setAttribute('aria-label', `${isHidden ? 'Hiện' : 'Ẩn'} ${item.club}`);
+          sw.addEventListener('click', () => {
+            toggleItemVisibility(item.id);
+          });
+
+          row.appendChild(info);
+          row.appendChild(sw);
+          frag.appendChild(row);
+        });
+
+        itemList.innerHTML = '';
+        itemList.appendChild(frag);
+      }
+
+      function renderHistoryList() {
+        const count = String(state.history.length);
+        historyBadgeCount.textContent = count;
+        tabHistoryCount.textContent = count;
+        navHistoryBadge.textContent = count;
+
+        if (state.history.length === 0) {
+          historyList.innerHTML = '<div class="empty-state">Chưa có lượt quay nào. Hãy nhấn nút QUAY để bắt đầu!</div>';
+          lastSpinShort.textContent = 'Chưa có lượt quay';
+          lastSpinSub.textContent = 'Sẵn sàng bốc thăm';
+          lastResultTile.disabled = true;
+          return;
+        }
+
+        const latest = state.history[0];
+        lastSpinShort.textContent =
+          latest.mode === 'club' ? latest.abbr :
+            latest.mode === 'country' ? latest.country :
+              `${latest.abbr} • ${latest.country}`;
+        lastSpinSub.textContent = `${latest.time}`;
+        lastResultTile.disabled = false;
+
+        const frag = document.createDocumentFragment();
+        state.history.forEach((h, i) => {
+          const row = document.createElement('div');
+          row.className = 'list-row';
+
+          const info = document.createElement('div');
+          info.className = 'row-info';
+
+          const num = document.createElement('span');
+          num.className = 'row-num';
+          num.textContent = String(i + 1);
+
+          const swatch = document.createElement('span');
+          swatch.className = 'mini-swatch';
+          swatch.style.background = `linear-gradient(135deg, ${h.c1} 50%, ${h.c2} 50%)`;
+          swatch.style.color = h.txt;
+          swatch.textContent = h.abbr;
+          const itemMeta = ITEMS.find(x => x.id === h.id);
+          if (itemMeta) {
+            const logoEntry = logoCache.get(itemMeta.id);
+            if (!logoEntry || logoEntry.status !== 'error') {
+              attachFallbackImg(swatch, itemMeta.logoUrls, 'mini-logo-img', h.club);
+            }
+          }
+
+          const text = document.createElement('div');
+          text.className = 'row-text';
+
+          const clubEl = document.createElement('span');
+          clubEl.className = 'row-club';
+          clubEl.textContent = h.mode === 'country' ? h.country : h.club;
+
+          const subEl = document.createElement('span');
+          subEl.className = 'row-country';
+          const badge = document.createElement('span');
+          badge.className = 'mode-tag';
+          badge.textContent = h.mode === 'club' ? 'CLB' : h.mode === 'country' ? 'QG' : 'Cặp';
+          subEl.appendChild(badge);
+
+          if (h.cc && h.mode === 'both') {
+            const flagEntry = flagCache.get(h.cc);
+            if (!flagEntry || flagEntry.status !== 'error') {
+              attachFallbackImg(subEl, [getFlagUrl(h.cc)], 'mini-flag-img', h.country);
+            }
+            subEl.appendChild(document.createTextNode(h.country));
+          } else {
+            subEl.appendChild(document.createTextNode(h.mode === 'club' ? 'Chỉ câu lạc bộ' : 'Chỉ quốc gia'));
+          }
+
+          text.appendChild(clubEl);
+          text.appendChild(subEl);
+          info.appendChild(num);
+          info.appendChild(swatch);
+          info.appendChild(text);
+
+          const timeEl = document.createElement('span');
+          timeEl.className = 'history-time';
+          timeEl.textContent = h.time || '';
+
+          row.appendChild(info);
+          row.appendChild(timeEl);
+          frag.appendChild(row);
+        });
+
+        historyList.innerHTML = '';
+        historyList.appendChild(frag);
+      }
+
+      function toggleItemVisibility(id) {
+        const idx = state.hiddenIds.indexOf(id);
+        if (idx === -1) {
+          state.hiddenIds.push(id);
+        } else {
+          state.hiddenIds.splice(idx, 1);
+        }
+        saveState();
+        updateUI();
+        drawWheel();
+      }
+
+      function updateUI() {
+        const activeCount = getActiveItems().length;
+        const hiddenCount = state.hiddenIds.length;
+        activeCountText.textContent = `${activeCount} / ${ITEMS.length}`;
+        activeProgressFill.style.width = `${Math.round((activeCount / ITEMS.length) * 100)}%`;
+
+        if (hiddenCount > 0) {
+          quickRestoreBtn.style.display = 'inline-flex';
+          quickRestoreText.textContent = `Khôi phục ${hiddenCount} ô đã ẩn`;
+        } else {
+          quickRestoreBtn.style.display = 'none';
+        }
+
+        updateSoundIcon();
+        updateModeButtons();
+        renderItemList();
+        renderHistoryList();
+      }
+
+      // ============================================================
+      // 12. GẮN SỰ KIỆN
+      // ============================================================
+      spinBtn.addEventListener('click', () => startSpin(0));
+
+      soundToggle.addEventListener('click', () => {
+        state.sound = !state.sound;
+        saveState();
+        updateSoundIcon();
+        if (state.sound) playTickSound();
+        showToast(state.sound ? 'Đã bật âm thanh' : 'Đã tắt âm thanh');
+      });
+
+      historyJumpBtn.addEventListener('click', () => {
+        if (!drawer.classList.contains('open')) {
+          drawer.classList.add('open');
+          drawerToggle.setAttribute('aria-expanded', 'true');
+        }
+        switchPanelTab('history');
+        drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      lastResultTile.addEventListener('click', () => {
+        if (state.history.length === 0) return;
+        const latest = state.history[0];
+        const found = ITEMS.find(x => x.id === latest.id) || latest;
+        openResultModal(found, segmentColorForIndex(found.id - 1, ITEMS.length));
+      });
+
+      document.querySelectorAll('.seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.mode = btn.dataset.mode;
+          saveState();
+          updateModeButtons();
+          drawWheel();
+        });
+      });
+
+      drawerToggle.addEventListener('click', () => {
+        if (window.innerWidth >= 860) return;
+        const open = drawer.classList.toggle('open');
+        drawerToggle.setAttribute('aria-expanded', String(open));
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          switchPanelTab(btn.dataset.tab);
+        });
+      });
+
+      searchInput.addEventListener('input', () => {
+        listSearch = searchInput.value;
+        searchClearBtn.classList.toggle('visible', listSearch.length > 0);
+        renderItemList();
+      });
+
+      searchClearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        listSearch = '';
+        searchClearBtn.classList.remove('visible');
+        renderItemList();
+        searchInput.focus();
+      });
+
+      document.querySelectorAll('.filter-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          listFilter = chip.dataset.filter;
+          document.querySelectorAll('.filter-chip').forEach(c => c.classList.toggle('active', c === chip));
+          renderItemList();
+        });
+      });
+
+      function restoreAllItems() {
+        if (state.hiddenIds.length === 0) {
+          showToast(`Tất cả ${ITEMS.length} ô đều đang bật`);
+          return;
+        }
+        state.hiddenIds = [];
+        saveState();
+        updateUI();
+        drawWheel();
+        showToast(`Đã khôi phục đủ ${ITEMS.length} ô!`);
+      }
+
+      restoreAllBtn.addEventListener('click', restoreAllItems);
+      quickRestoreBtn.addEventListener('click', restoreAllItems);
+
+      clearHistoryBtn.addEventListener('click', () => {
+        state.history = [];
+        saveState();
+        renderHistoryList();
+        showToast('Đã xóa lịch sử quay');
+      });
+
+      spinAgainBtn.addEventListener('click', () => {
+        closeModal();
+        setTimeout(() => startSpin(0), 120);
+      });
+
+      hideWinnerBtn.addEventListener('click', () => {
+        if (currentWinner && !state.hiddenIds.includes(currentWinner.id)) {
+          state.hiddenIds.push(currentWinner.id);
+          saveState();
+          updateUI();
+          drawWheel();
+          showToast(`Đã ẩn: ${currentWinner.abbr} • ${currentWinner.country}`);
+        }
+        closeModal();
+      });
+
+      closeModalBtn.addEventListener('click', closeModal);
+      resultModal.addEventListener('click', (e) => {
+        if (e.target === resultModal) closeModal();
+      });
+
+      window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 120));
+
+      // Khởi tạo
+      updateUI();
+      resizeCanvas();
+      preloadAllAssets();
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          requestAssetRedraw();
+        }).catch(() => { });
+      }
+    })();
+  </script>
+</body>
+
+</html>
