@@ -1926,6 +1926,7 @@
       }
 
       function requestAssetRedraw() {
+        wheelCacheDirty = true;
         if (redrawScheduled) return;
         redrawScheduled = true;
         requestAnimationFrame(() => {
@@ -2437,12 +2438,21 @@
       // 7. VẼ VÒNG XOAY TRÊN CANVAS (60FPS, RETINA/AMOLED DPR)
       // ============================================================
       let logicalSize = 360;
+      let currentDpr = Math.min(window.devicePixelRatio || 1, 3);
+      const wheelCacheCanvas = document.createElement('canvas');
+      const wheelCacheCtx = wheelCacheCanvas.getContext('2d');
+      const bezelCacheCanvas = document.createElement('canvas');
+      const bezelCacheCtx = bezelCacheCanvas.getContext('2d');
+      let cachedWheelKey = '';
+      let cachedBezelKey = '';
+      let wheelCacheDirty = false;
 
       function resizeCanvas() {
         const rect = wheelStage.getBoundingClientRect();
         const size = Math.max(200, Math.round(rect.width));
         const dpr = Math.min(window.devicePixelRatio || 1, 3);
         logicalSize = size;
+        currentDpr = dpr;
         canvas.width = Math.round(size * dpr);
         canvas.height = Math.round(size * dpr);
         canvas.style.width = size + 'px';
@@ -2451,27 +2461,80 @@
         drawWheel();
       }
 
-      function drawWheel() {
-        const size = logicalSize;
+      function ensureBezelCache(size, dpr) {
+        const key = `${size}|${dpr}`;
+        if (cachedBezelKey === key) return;
+        cachedBezelKey = key;
+
+        const pxSize = Math.round(size * dpr);
+        bezelCacheCanvas.width = pxSize;
+        bezelCacheCanvas.height = pxSize;
+        bezelCacheCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        bezelCacheCtx.clearRect(0, 0, size, size);
+
         const cx = size / 2;
         const cy = size / 2;
         const outerBezelR = size * 0.5;
         const wheelR = size * 0.452;
         const centerCapR = size * 0.125;
 
-        ctx.clearRect(0, 0, size, size);
+        // Viền ngoài piano-black bóng 2 bậc
+        const rimWidth = outerBezelR - wheelR;
+        bezelCacheCtx.beginPath();
+        bezelCacheCtx.arc(cx, cy, wheelR + rimWidth * 0.5, 0, TWO_PI);
+        bezelCacheCtx.lineWidth = rimWidth;
+        const rimGrad = bezelCacheCtx.createLinearGradient(0, 0, size, size);
+        rimGrad.addColorStop(0, '#3a404b');
+        rimGrad.addColorStop(0.26, '#14171d');
+        rimGrad.addColorStop(0.65, '#07080a');
+        rimGrad.addColorStop(1, '#262b35');
+        bezelCacheCtx.strokeStyle = rimGrad;
+        bezelCacheCtx.stroke();
 
-        const active = getActiveItems();
+        // Highlight bóng trên mép trong viền đen
+        bezelCacheCtx.beginPath();
+        bezelCacheCtx.arc(cx, cy, wheelR, 0, TWO_PI);
+        bezelCacheCtx.lineWidth = 1.8;
+        bezelCacheCtx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+        bezelCacheCtx.stroke();
+
+        // Bóng đổ mềm quanh tâm tạo chiều sâu nổi khối
+        const innerShadow = bezelCacheCtx.createRadialGradient(cx, cy, centerCapR * 0.8, cx, cy, centerCapR * 1.7);
+        innerShadow.addColorStop(0, 'rgba(0, 0, 0, 0.5)');
+        innerShadow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        bezelCacheCtx.beginPath();
+        bezelCacheCtx.arc(cx, cy, centerCapR * 1.7, 0, TWO_PI);
+        bezelCacheCtx.fillStyle = innerShadow;
+        bezelCacheCtx.fill();
+      }
+
+      function ensureWheelCache(size, dpr, active) {
+        const key = `${size}|${dpr}|${state.mode}|${active.map(x => x.id).join(',')}`;
+        if (cachedWheelKey === key && (!wheelCacheDirty || isSpinning)) return;
+        cachedWheelKey = key;
+        wheelCacheDirty = false;
+
+        const pxSize = Math.round(size * dpr);
+        wheelCacheCanvas.width = pxSize;
+        wheelCacheCanvas.height = pxSize;
+        wheelCacheCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        wheelCacheCtx.clearRect(0, 0, size, size);
+
+        const cx = size / 2;
+        const cy = size / 2;
+        const wheelR = size * 0.452;
+        const centerCapR = size * 0.125;
+
         if (active.length === 0) {
-          ctx.fillStyle = '#f1f0eb';
-          ctx.beginPath();
-          ctx.arc(cx, cy, wheelR, 0, TWO_PI);
-          ctx.fill();
-          ctx.fillStyle = '#475569';
-          ctx.font = '700 16px "Newsreader", Georgia, "Times New Roman", serif';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText('Đã ẩn tất cả ô', cx, cy - 10);
+          wheelCacheCtx.fillStyle = '#f1f0eb';
+          wheelCacheCtx.beginPath();
+          wheelCacheCtx.arc(cx, cy, wheelR, 0, TWO_PI);
+          wheelCacheCtx.fill();
+          wheelCacheCtx.fillStyle = '#475569';
+          wheelCacheCtx.font = '700 16px "Newsreader", Georgia, "Times New Roman", serif';
+          wheelCacheCtx.textAlign = 'center';
+          wheelCacheCtx.textBaseline = 'middle';
+          wheelCacheCtx.fillText('Đã ẩn tất cả ô', cx, cy - 10);
           return;
         }
 
@@ -2480,27 +2543,27 @@
 
         for (let i = 0; i < n; i++) {
           const item = active[i];
-          const startA = wheelAngle + i * slice;
+          const startA = i * slice;
           const endA = startA + slice;
           const midA = startA + slice / 2;
 
-          ctx.beginPath();
-          ctx.moveTo(cx, cy);
-          ctx.arc(cx, cy, wheelR, startA, endA);
-          ctx.closePath();
+          wheelCacheCtx.beginPath();
+          wheelCacheCtx.moveTo(cx, cy);
+          wheelCacheCtx.arc(cx, cy, wheelR, startA, endA);
+          wheelCacheCtx.closePath();
 
           const hue1 = (38 + (i / n) * 360) % 360;
           const hue2 = (38 + ((i + 0.8) / n) * 360) % 360;
-          const grad = ctx.createRadialGradient(cx, cy, centerCapR * 0.7, cx, cy, wheelR);
+          const grad = wheelCacheCtx.createRadialGradient(cx, cy, centerCapR * 0.7, cx, cy, wheelR);
           grad.addColorStop(0, `hsl(${hue1}, 76%, 64%)`);
           grad.addColorStop(0.55, `hsl(${hue1}, 84%, 56%)`);
           grad.addColorStop(1, `hsl(${hue2}, 86%, 48%)`);
-          ctx.fillStyle = grad;
-          ctx.fill();
+          wheelCacheCtx.fillStyle = grad;
+          wheelCacheCtx.fill();
 
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.42)';
-          ctx.lineWidth = n > 20 ? 1 : 1.5;
-          ctx.stroke();
+          wheelCacheCtx.strokeStyle = 'rgba(255, 255, 255, 0.42)';
+          wheelCacheCtx.lineWidth = n > 20 ? 1 : 1.5;
+          wheelCacheCtx.stroke();
 
           const chordOuter = 2 * (wheelR * 0.86) * Math.sin(slice / 2);
           const chordInner = 2 * (wheelR * 0.62) * Math.sin(slice / 2);
@@ -2511,58 +2574,54 @@
           const innerDist = state.mode === 'country' ? wheelR * 0.70 : wheelR * 0.62;
 
           if (state.mode === 'both' || state.mode === 'club') {
-            ctx.save();
-            ctx.translate(cx + Math.cos(midA) * outerDist, cy + Math.sin(midA) * outerDist);
-            ctx.rotate(midA + Math.PI / 2);
-            drawClubBadge(ctx, item, 0, 0, state.mode === 'club' ? clubR * 1.25 : clubR);
-            ctx.restore();
+            wheelCacheCtx.save();
+            wheelCacheCtx.translate(cx + Math.cos(midA) * outerDist, cy + Math.sin(midA) * outerDist);
+            wheelCacheCtx.rotate(midA + Math.PI / 2);
+            drawClubBadge(wheelCacheCtx, item, 0, 0, state.mode === 'club' ? clubR * 1.25 : clubR);
+            wheelCacheCtx.restore();
           }
 
           if (state.mode === 'both' || state.mode === 'country') {
-            ctx.save();
-            ctx.translate(cx + Math.cos(midA) * innerDist, cy + Math.sin(midA) * innerDist);
-            ctx.rotate(midA + Math.PI / 2);
-            drawFlagCircle(ctx, item.cc, 0, 0, state.mode === 'country' ? flagR * 1.38 : flagR);
-            ctx.restore();
+            wheelCacheCtx.save();
+            wheelCacheCtx.translate(cx + Math.cos(midA) * innerDist, cy + Math.sin(midA) * innerDist);
+            wheelCacheCtx.rotate(midA + Math.PI / 2);
+            drawFlagCircle(wheelCacheCtx, item.cc, 0, 0, state.mode === 'country' ? flagR * 1.38 : flagR);
+            wheelCacheCtx.restore();
           }
         }
 
         if (state.mode === 'both') {
-          ctx.beginPath();
-          ctx.arc(cx, cy, wheelR * 0.74, 0, TWO_PI);
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.24)';
-          ctx.lineWidth = 1;
-          ctx.stroke();
+          wheelCacheCtx.beginPath();
+          wheelCacheCtx.arc(cx, cy, wheelR * 0.74, 0, TWO_PI);
+          wheelCacheCtx.strokeStyle = 'rgba(255, 255, 255, 0.24)';
+          wheelCacheCtx.lineWidth = 1;
+          wheelCacheCtx.stroke();
+        }
+      }
+
+      function drawWheel() {
+        const size = logicalSize;
+        const cx = size / 2;
+        const cy = size / 2;
+        const active = getActiveItems();
+
+        ensureWheelCache(size, currentDpr, active);
+        ensureBezelCache(size, currentDpr);
+
+        ctx.clearRect(0, 0, size, size);
+        if (active.length === 0) {
+          ctx.drawImage(wheelCacheCanvas, 0, 0, size, size);
+          ctx.drawImage(bezelCacheCanvas, 0, 0, size, size);
+          return;
         }
 
-        // Viền ngoài piano-black bóng 2 bậc
-        const rimWidth = outerBezelR - wheelR;
-        ctx.beginPath();
-        ctx.arc(cx, cy, wheelR + rimWidth * 0.5, 0, TWO_PI);
-        ctx.lineWidth = rimWidth;
-        const rimGrad = ctx.createLinearGradient(0, 0, size, size);
-        rimGrad.addColorStop(0, '#3a404b');
-        rimGrad.addColorStop(0.26, '#14171d');
-        rimGrad.addColorStop(0.65, '#07080a');
-        rimGrad.addColorStop(1, '#262b35');
-        ctx.strokeStyle = rimGrad;
-        ctx.stroke();
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(wheelAngle);
+        ctx.drawImage(wheelCacheCanvas, -cx, -cy, size, size);
+        ctx.restore();
 
-        // Highlight bóng trên mép trong viền đen
-        ctx.beginPath();
-        ctx.arc(cx, cy, wheelR, 0, TWO_PI);
-        ctx.lineWidth = 1.8;
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
-        ctx.stroke();
-
-        // Bóng đổ mềm quanh tâm tạo chiều sâu nổi khối
-        const innerShadow = ctx.createRadialGradient(cx, cy, centerCapR * 0.8, cx, cy, centerCapR * 1.7);
-        innerShadow.addColorStop(0, 'rgba(0, 0, 0, 0.5)');
-        innerShadow.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        ctx.beginPath();
-        ctx.arc(cx, cy, centerCapR * 1.7, 0, TWO_PI);
-        ctx.fillStyle = innerShadow;
-        ctx.fill();
+        ctx.drawImage(bezelCacheCanvas, 0, 0, size, size);
       }
 
       // ============================================================
@@ -2598,7 +2657,7 @@
         isSpinning = active;
         spinBtn.disabled = active;
         spinBtn.classList.toggle('spinning', active);
-        spinBtnLabel.textContent = active ? 'QUAY...' : 'QUAY';
+        if (spinBtnLabel) spinBtnLabel.textContent = active ? 'QUAY...' : 'QUAY';
       }
 
       function startSpin(initialVelocity = 0) {
